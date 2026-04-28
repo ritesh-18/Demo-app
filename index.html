@@ -469,8 +469,7 @@ var I={
 /* ─── SHARED BLOCKS ─── */
 function nav(a){
   var ls=[["Home",0],["Rates",1],["Branches",2],["Contact",3],["About",4]];
-  return '<div class="flag"><div class="fg"></div><div class="fw"></div><div class="fr"></div><div class="fk"></div></div>'
-   +'<nav class="nav"><div class="nav-logo"><img src="'+LOGO+'" alt="KIECO"></div>'
+  return '<nav class="nav"><div class="nav-logo"><img src="'+LOGO+'" alt="KIECO"></div>'
    +'<div class="nav-links">'+ls.map(function(l){return '<span class="nav-a'+(l[1]===a?' on':'')+'" onclick="goto('+l[1]+')">'+l[0]+'</span>';}).join('')+'</div>'
    +'<button class="nav-cta">Remit Now</button></nav>';
 }
