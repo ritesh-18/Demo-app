@@ -1,1193 +1,912 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <title>KIECO | Kuwait India Exchange Co.</title>
-    <meta name="description" content="KIECO - Kuwait India International Exchange Co. Remit money from the comfort of home.">
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-
-    <style>
-        /* =========================================
-           1. RESET & VARIABLES
-           ========================================= */
-        :root {
-            --primary: #0f172a;       
-            --primary-light: #1e293b;
-            --accent: #2563eb;        
-            --accent-hover: #1d4ed8;
-            --text-dark: #334155;
-            --text-light: #64748b;
-            --white: #ffffff;
-            --bg-light: #f8fafc;
-            --border: #e2e8f0;
-            --radius: 12px;
-            --font-main: 'Inter', sans-serif;
-            --font-head: 'Roboto', sans-serif;
-            --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1); /* Premium easing */
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: var(--font-main);
-            color: var(--text-dark);
-            background-color: var(--white);
-            line-height: 1.6;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        a { text-decoration: none; color: inherit; transition: 0.3s; }
-        ul { list-style: none; }
-        img { max-width: 100%; height: auto; }
-
-        /* Utility Classes */
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 14px 32px;
-            border-radius: 50px;
-            font-weight: 600;
-            text-align: center;
-            cursor: pointer;
-            border: none;
-            transition: all 0.4s var(--ease-out-expo);
-            font-size: 0.95rem;
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-        }
-        
-        /* Button Ripple Effect CSS */
-        .btn::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(255,255,255,0.2);
-            transform: scaleX(0);
-            transform-origin: right;
-            transition: transform 0.4s var(--ease-out-expo);
-            z-index: -1;
-        }
-        .btn:hover::after { transform: scaleX(1); transform-origin: left; }
-
-        .btn-blue {
-            background-color: var(--accent);
-            color: var(--white);
-            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
-        }
-
-        .btn-blue:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
-        }
-
-        .section-padding { padding: 100px 0; }
-        
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .section-header h2 {
-            font-family: var(--font-head);
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 16px;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-header p { color: var(--text-light); font-size: 1.1rem; }
-
-        /* =========================================
-           2. ANIMATION CLASSES (The "Better" Part)
-           ========================================= */
-        
-        /* Scroll Trigger Base */
-        .reveal-on-scroll {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s var(--ease-out-expo);
-            will-change: transform, opacity;
-        }
-
-        .reveal-on-scroll.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Staggered Delays */
-        .delay-100 { transition-delay: 0.1s; }
-        .delay-200 { transition-delay: 0.2s; }
-        .delay-300 { transition-delay: 0.3s; }
-        .delay-400 { transition-delay: 0.4s; }
-        .delay-500 { transition-delay: 0.5s; }
-        .delay-600 { transition-delay: 0.6s; }
-
-        /* Hover Lift */
-        .hover-lift {
-            transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
-        }
-        .hover-lift:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-        }
-
-        /* =========================================
-           3. HEADER & NAVIGATION
-           ========================================= */
-        .ticker-wrap {
-            background-color: var(--primary);
-            color: white;
-            font-size: 0.85rem;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-            position: relative;
-            z-index: 1002;
-        }
-
-        .ticker {
-            display: flex;
-            white-space: nowrap;
-            animation: ticker 40s linear infinite;
-        }
-
-        .ticker-item { padding: 0 2rem; display: flex; align-items: center; gap: 8px; }
-        .ticker-wrap:hover .ticker { animation-play-state: paused; } /* Pause on hover */
-
-        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-        header {
-            position: fixed;
-            top: 40px; /* Below ticker */
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
-            transition: top 0.4s var(--ease-out-expo), box-shadow 0.4s;
-        }
-
-        header.nav-hidden { top: 0; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
-
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 80px;
-        }
-
-        .navbar-brand img { height: 45px; transition: transform 0.3s; }
-        .navbar-brand:hover img { transform: scale(1.05); }
-
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-        }
-
-        .nav-link {
-            font-weight: 500;
-            color: var(--text-dark);
-            font-size: 0.95rem;
-            position: relative;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -5px; left: 0; width: 0; height: 2px;
-            background: var(--accent);
-            transition: width 0.3s var(--ease-out-expo);
-        }
-        .nav-link:hover { color: var(--accent); }
-        .nav-link:hover::after { width: 100%; }
-
-        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; color: var(--primary); }
-
-        /* =========================================
-           4. HERO SECTION WITH PARALLAX
-           ========================================= */
-        .hero {
-            position: relative;
-            /* Parallax Effect */
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.7)), 
-                        url('https://kiecokw.com/assets/images/banner-1.png') no-repeat center center;
-            background-attachment: fixed; /* Simple CSS Parallax */
-            background-size: cover;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: 120px;
-            padding-bottom: 80px;
-            color: var(--white);
-            overflow: hidden;
-        }
-        
-        /* Animated background movement for dynamic feel */
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: url('https://kiecokw.com/assets/images/banner-1.png');
-            background-size: cover;
-            opacity: 0.3;
-            animation: bgZoom 20s infinite alternate;
-            z-index: -1;
-        }
-
-        @keyframes bgZoom {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.15); }
-        }
-
-        .hero-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-text h1 {
-            font-family: var(--font-head);
-            font-size: 3.5rem;
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 20px;
-            /* Text Reveal Animation Setup */
-            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
-            transform: translateY(20px);
-            opacity: 0;
-            animation: textReveal 0.8s 0.5s var(--ease-out-expo) forwards;
-        }
-
-        .hero-text span {
-            font-size: 1.2rem;
-            color: #cbd5e1;
-            margin-bottom: 40px;
-            display: block;
-            max-width: 90%;
-            transform: translateY(20px);
-            opacity: 0;
-            animation: textReveal 0.8s 0.7s var(--ease-out-expo) forwards;
-        }
-
-        @keyframes textReveal {
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        /* Calculator Card */
-        .calc-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 35px;
-            border-radius: 20px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-            color: var(--text-dark);
-            transform: scale(0.95);
-            opacity: 0;
-            animation: cardReveal 0.8s 1s var(--ease-out-expo) forwards;
-        }
-
-        @keyframes cardReveal {
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .calc-header { margin-bottom: 25px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
-        .calc-header h2 { font-size: 1.2rem; color: var(--primary); }
-
-        .form-group { margin-bottom: 20px; position: relative; }
-        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-light); margin-bottom: 8px; transition: color 0.3s; }
-
-        .input-wrapper { position: relative; display: flex; align-items: center; }
-
-        .form-control {
-            width: 100%;
-            padding: 14px 15px;
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            font-size: 1rem;
-            outline: none;
-            transition: all 0.3s;
-            background: var(--bg-light);
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        .form-control:focus {
-            border-color: var(--accent);
-            background: var(--white);
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
-        }
-        
-        .form-group:focus-within label { color: var(--accent); }
-
-        .currency-icon {
-            position: absolute;
-            right: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 600;
-            color: var(--primary);
-            pointer-events: none;
-        }
-        
-        .currency-icon img { height: 20px; }
-
-        .select-styled {
-            appearance: none;
-            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23334155%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
-            background-repeat: no-repeat;
-            background-position: right 1rem center;
-            background-size: 0.65em auto;
-            cursor: pointer;
-        }
-
-        /* =========================================
-           5. FEATURES (WHY CHOOSE US)
-           ========================================= */
-        .features { background-color: var(--bg-light); position: relative; overflow: hidden; }
-        
-        /* Subtle decorative animated blob */
-        .bg-blob {
-            position: absolute;
-            width: 500px; height: 500px;
-            background: radial-gradient(circle, rgba(37, 99, 235, 0.05) 0%, rgba(255,255,255,0) 70%);
-            top: -100px; right: -100px;
-            border-radius: 50%;
-            pointer-events: none;
-            animation: floatBlob 10s ease-in-out infinite alternate;
-        }
-        @keyframes floatBlob {
-            from { transform: translate(0, 0); }
-            to { transform: translate(-30px, 30px); }
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .feature-card {
-            background: var(--white);
-            padding: 35px;
-            border-radius: var(--radius);
-            border: 1px solid transparent;
-            transition: all 0.4s var(--ease-out-expo);
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-            border-color: rgba(37, 99, 235, 0.2);
-        }
-
-        .feature-icon {
-            width: 60px; height: 60px;
-            margin-bottom: 20px;
-            display: flex; align-items: center; justify-content: center;
-            transition: transform 0.4s var(--ease-out-expo);
-        }
-        
-        .feature-card:hover .feature-icon { transform: scale(1.1) rotate(5deg); }
-        .feature-icon img { width: 100%; object-fit: contain; }
-
-        .feature-card h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--primary); }
-        .feature-card p { color: var(--text-light); font-size: 0.95rem; }
-
-        .phone-showcase { text-align: center; margin-top: 60px; }
-        .phone-showcase img { 
-            max-height: 500px; 
-            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
-            animation: floatPhone 6s ease-in-out infinite;
-        }
-
-        @keyframes floatPhone {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        /* =========================================
-           6. HOW IT WORKS (STEPS)
-           ========================================= */
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 40px;
-            margin-top: 40px;
-        }
-
-        .step-card {
-            text-align: center;
-            position: relative;
-            padding: 50px 30px;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            transition: all 0.4s var(--ease-out-expo);
-            overflow: hidden;
-        }
-        
-        .step-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-5px);
-        }
-
-        .step-number {
-            position: absolute;
-            top: -10px; right: -10px;
-            background: var(--accent);
-            color: var(--white);
-            width: 50px; height: 50px;
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 700;
-            font-size: 1.2rem;
-            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
-            transform: scale(0);
-            transition: transform 0.4s var(--ease-out-expo) 0.2s;
-        }
-        
-        .step-card:hover .step-number { transform: scale(1); }
-
-        .step-img { width: 80px; margin: 20px auto; transition: transform 0.4s; }
-        .step-card:hover .step-img { transform: scale(1.1); }
-        
-        .step-card h3 { margin-bottom: 10px; color: var(--primary); }
-        .step-card p { font-size: 0.9rem; color: var(--text-light); }
-
-        /* =========================================
-           7. ABOUT & PATRONS
-           ========================================= */
-        .about-text { text-align: center; font-size: 1.1rem; color: var(--text-dark); max-width: 900px; margin: 0 auto; }
-        .about-text p { margin-bottom: 20px; }
-
-        .testimonials { background-color: var(--primary); color: var(--white); position: relative; overflow: hidden; }
-        .testimonials .section-header h2 { color: var(--white); }
-        .testimonials .section-header p { color: #cbd5e1; }
-
-        .testimonial-slider {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-            min-height: 400px; /* Prevent layout shift */
-        }
-
-        .testimonial-slide {
-            position: absolute;
-            top: 0; left: 0; width: 100%;
-            opacity: 0;
-            transform: translateX(50px);
-            transition: all 0.6s var(--ease-out-expo);
-            pointer-events: none;
-        }
-
-        .testimonial-slide.active {
-            opacity: 1;
-            transform: translateX(0);
-            pointer-events: all;
-            position: relative; /* Return to flow when active */
-        }
-
-        .quote-box {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 40px;
-            border-radius: var(--radius);
-            margin-bottom: 30px;
-            position: relative;
-        }
-
-        .quote-box::before {
-            content: '\201C';
-            font-family: serif;
-            font-size: 5rem;
-            position: absolute;
-            top: -20px; left: 20px;
-            color: rgba(255,255,255,0.1);
-        }
-
-        .quote-box p { font-style: italic; font-size: 1.2rem; line-height: 1.8; }
-
-        .user-info img {
-            width: 80px; height: 80px;
-            border-radius: 50%;
-            border: 3px solid var(--accent);
-            margin-bottom: 15px;
-            transition: transform 0.4s;
-        }
-        
-        .user-info:hover img { transform: scale(1.1) rotate(5deg); }
-
-        .user-info h4 { font-size: 1.2rem; color: var(--white); }
-        .user-info span { font-size: 0.9rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
-
-        .slider-controls {
-            margin-top: 30px;
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .control-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            color: var(--white);
-            width: 50px; height: 50px;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .control-btn:hover { background: var(--accent); transform: scale(1.1); }
-
-        /* =========================================
-           8. CTA & FOOTER
-           ========================================= */
-        .cta-section { background: var(--white); text-align: center; }
-        .cta-content h2 { font-size: 2rem; margin-bottom: 15px; color: var(--primary); }
-        .cta-content p { color: var(--text-light); margin-bottom: 30px; }
-
-        footer { background-color: #0f172a; color: #94a3b8; padding-top: 70px; border-top: 1px solid #1e293b; }
-
-        .footer-grid { display: grid; grid-template-columns: 1.5fr 1.5fr 1fr; gap: 40px; margin-bottom: 50px; }
-
-        .footer-col h3 {
-            color: var(--white);
-            font-family: var(--font-head);
-            margin-bottom: 25px;
-            font-size: 1.2rem;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .footer-col h3::after {
-            content: ''; position: absolute; left: 0; bottom: 0;
-            width: 40px; height: 2px; background: var(--accent);
-            transition: width 0.3s;
-        }
-        
-        .footer-col:hover h3::after { width: 100%; }
-
-        .footer-links li { margin-bottom: 12px; }
-        .footer-links a { display: block; transition: transform 0.2s; }
-        .footer-links a:hover { color: var(--accent); transform: translateX(5px); }
-
-        .contact-list li { margin-bottom: 15px; display: flex; gap: 15px; align-items: flex-start; }
-        .contact-list i { color: var(--accent); margin-top: 5px; }
-
-        .social-icons { display: flex; gap: 15px; margin-bottom: 25px; }
-        
-        .social-icons a {
-            width: 40px; height: 40px;
-            background: rgba(255, 255, 255, 0.05);
-            display: flex; align-items: center; justify-content: center;
-            border-radius: 50%; transition: 0.3s;
-        }
-
-        .social-icons a:hover { background: var(--accent); color: white; transform: translateY(-5px); }
-
-        .app-badges a { display: block; margin-bottom: 10px; transition: opacity 0.3s; }
-        .app-badges a:hover { opacity: 0.8; }
-        .app-badges img { height: 45px; }
-
-        .copyright {
-            border-top: 1px solid #1e293b;
-            padding: 25px 0; text-align: center; font-size: 0.9rem;
-        }
-
-        /* Back to top */
-        .back-to-top {
-            position: fixed;
-            bottom: 30px; right: 30px;
-            width: 50px; height: 50px;
-            background: var(--accent);
-            color: white;
-            display: flex; align-items: center; justify-content: center;
-            border-radius: 50%;
-            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
-            cursor: pointer;
-            opacity: 0; visibility: hidden;
-            transition: 0.4s var(--ease-out-expo);
-            z-index: 900;
-            transform: translateY(20px);
-        }
-        .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
-        .back-to-top:hover { background: var(--accent-hover); transform: translateY(-5px); }
-
-        /* Responsive */
-        @media (max-width: 991px) {
-            .hero-content { grid-template-columns: 1fr; text-align: center; }
-            .hero-text h1 { font-size: 2.8rem; }
-            .hero-text span { margin: 0 auto 30px; }
-            .calc-card { max-width: 500px; margin: 0 auto; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-            .hero { background-attachment: scroll; } /* Disable fixed bg on mobile for performance */
-            
-            .hamburger { display: block; }
-            .nav-menu {
-                position: fixed; top: 120px; right: -100%;
-                width: 80%; max-width: 300px;
-                background: var(--white);
-                height: calc(100vh - 120px);
-                flex-direction: column; padding: 30px;
-                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
-                transition: 0.4s var(--ease-out-expo);
-            }
-            .nav-menu.active { right: 0; }
-        }
-
-        @media (max-width: 576px) {
-            .hero-text h1 { font-size: 2.2rem; }
-            .footer-grid { grid-template-columns: 1fr; text-align: center; }
-            .footer-col h3::after { left: 50%; transform: translateX(-50%); }
-            .contact-list li { justify-content: center; }
-            .social-icons { justify-content: center; }
-            .app-badges { display: flex; flex-direction: column; align-items: center; }
-            .testimonial-slide { position: relative; transform: none; opacity: 1; display: none; }
-            .testimonial-slide.active { display: block; animation: fadeIn 0.5s ease; }
-        }
-    </style>
+<meta charset="UTF-8">
+<title>KIECO — Kuwait's Most Trusted Exchange</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#007A3D;--g2:#00A651;--g3:#004D26;--gp:#EAF5EE;--gp2:#C5E8D1;
+  --r:#CE1126;
+  /* Studio chrome */
+  --ch:#0A0A0A;--ch2:#111;--ch3:#161616;--ch4:#1C1C1C;--chb:#222;
+  /* Site tokens */
+  --w:#fff;--w2:#F7F8F6;--w3:#F0F1EE;
+  --dk:#0C0C0C;--dk2:#141414;
+  --t1:#0C0C0C;--t2:#3A3A3A;--t3:#6B6B6B;--t4:#A0A0A0;
+  --bd:#E8E8E4;--bd2:#D5D6D0;
+  --f-sans:'Inter',system-ui,sans-serif;
+  --f-serif:'Playfair Display',Georgia,serif;
+  --f-mono:'JetBrains Mono',monospace;
+}
+html,body{height:100%;overflow:hidden;font-family:var(--f-sans);background:var(--ch)}
+
+/* ──────────────────────────────────
+   STUDIO LAYOUT
+────────────────────────────────── */
+.studio{display:grid;grid-template-columns:52px 200px 1fr;height:100vh;width:100vw;overflow:hidden}
+
+/* TOOLBAR */
+.tb{background:var(--ch);border-right:1px solid var(--ch4);display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:3px}
+.tbl{height:34px;width:34px;object-fit:contain;margin-bottom:10px;border-radius:7px;background:var(--ch3);border:1px solid var(--chb);padding:3px}
+.tbtn{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;background:transparent;color:#2A2A2A;font-size:12px;transition:all .12s;font-family:var(--f-sans)}
+.tbtn:hover{background:var(--ch3);color:#777}
+.tbtn.on{background:var(--g);color:#fff}
+.tb-sep{width:28px;height:1px;background:var(--ch4);margin:4px 0}
+.tb-z{font-size:8px;color:#1E1E1E;font-family:var(--f-mono);text-align:center;margin-top:4px}
+
+/* PAGES PANEL */
+.lp{background:var(--ch);border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;overflow:hidden}
+.lph{padding:9px 13px;font-size:8px;font-weight:700;color:#444;letter-spacing:1.2px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.05);font-family:var(--f-mono);flex-shrink:0}
+.plist{padding:5px;flex-shrink:0}
+.pi{padding:7px 10px;border-radius:7px;cursor:pointer;font-size:10px;color:#666;display:flex;align-items:center;gap:7px;margin-bottom:1px;transition:all .12s;font-weight:600;border:1px solid transparent}
+.pi:hover{background:rgba(255,255,255,.04);color:#999}
+.pi.on{background:rgba(0,122,61,.15);color:var(--g2);border-color:rgba(0,122,61,.18)}
+.pic{width:18px;height:18px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0;background:transparent;color:#555}
+.pi.on .pic{background:rgba(0,122,61,.2);color:var(--g2)}
+.lyw{flex:1;overflow-y:auto;border-top:1px solid rgba(255,255,255,.05)}
+.lyh{padding:8px 13px 4px;font-size:8px;color:#3A3A3A;letter-spacing:1px;text-transform:uppercase;font-family:var(--f-mono)}
+.lyit{padding:4px 13px;font-size:9px;color:#555;display:flex;align-items:center;gap:6px;cursor:pointer;transition:color .1s;white-space:nowrap}
+.lyit:hover{color:#555}
+.lyit.hi{color:#4A9A6A}
+.lyd{width:4px;height:4px;border-radius:50%;background:#444;flex-shrink:0}
+.lyit.hi .lyd{background:var(--g)}
+
+/* CANVAS */
+.cv{background:#1A1A1C;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.cvb{background:var(--ch2);border-bottom:1px solid var(--ch4);padding:7px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.cvcrumb{font-size:9px;color:#222;font-family:var(--f-mono)}
+.cvcrumb b{color:#555}
+.zc{display:flex;align-items:center;gap:8px}
+.zb{width:22px;height:22px;border-radius:5px;background:var(--ch3);border:1px solid var(--ch4);color:#3A3A3A;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;transition:all .1s}
+.zb:hover{background:var(--ch4);color:#aaa}
+.zv{font-size:8px;color:#252525;font-family:var(--f-mono);min-width:30px;text-align:center}
+.cvs{flex:1;overflow:auto;padding:24px;display:flex;justify-content:center;align-items:flex-start}
+.cvs::-webkit-scrollbar{width:7px;height:7px}
+.cvs::-webkit-scrollbar-track{background:var(--ch3)}
+.cvs::-webkit-scrollbar-thumb{background:var(--ch4);border-radius:4px}
+.dsc{transform-origin:top center;transition:transform .2s;flex-shrink:0}
+.dfr{width:1100px;background:var(--w);border-radius:14px;overflow:hidden;box-shadow:0 20px 70px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.05)}
+
+/* ══════════════════════════════════
+   WEBSITE — PROFESSIONAL WHITE
+══════════════════════════════════ */
+
+/* FLAG */
+.flag{height:4px;display:flex;width:100%}
+.fg{flex:1;background:#007A3D}.fw{flex:1;background:#C0C0C0}.fr{flex:1;background:#CE1126}.fk{flex:1;background:#0C0C0C}
+
+/* NAVBAR */
+.nav{height:68px;background:var(--w);display:flex;align-items:center;padding:0 52px;justify-content:space-between;border-bottom:1px solid var(--bd);width:100%;position:relative;z-index:5}
+.nav-logo{background:#0C0C0C;border-radius:8px;padding:6px 12px;display:flex;align-items:center}
+.nav-logo img{height:42px;width:auto;object-fit:contain;display:block}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-a{font-size:11px;font-weight:600;color:var(--t3);letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:color .12s;text-decoration:none}
+.nav-a:hover,.nav-a.on{color:var(--t1)}
+.nav-cta{background:var(--g);color:var(--w);padding:10px 22px;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;border:none;font-family:var(--f-sans);transition:background .12s}
+.nav-cta:hover{background:var(--g2)}
+
+/* HERO - DARK BLACK */
+.hero{background:var(--dk);display:grid;grid-template-columns:1fr 420px;width:100%;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.08;filter:grayscale(100%)}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(105deg,rgba(12,12,12,.97) 40%,rgba(12,12,12,.6))}
+.hero-l{padding:68px 52px;position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-height:640px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px}
+.eyedot{width:6px;height:6px;border-radius:50%;background:var(--g2);animation:pulse 2s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.eyetxt{font-size:9px;font-weight:700;color:var(--g2);letter-spacing:2px;text-transform:uppercase;font-family:var(--f-mono)}
+.h1{font-family:var(--f-serif);font-size:54px;font-weight:700;color:var(--w);line-height:1.06;margin-bottom:18px}
+.h1 em{color:var(--g2);font-style:normal;display:block}
+.hsub{font-size:14px;color:rgba(255,255,255,.55);line-height:1.85;max-width:400px;margin-bottom:36px;font-weight:300}
+.hbtns{display:flex;gap:12px;margin-bottom:48px;flex-wrap:wrap}
+.btn-p{background:var(--g);color:var(--w);padding:13px 28px;border-radius:8px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;border:2px solid transparent;cursor:pointer;font-family:var(--f-sans);transition:all .18s}
+.btn-p:hover{background:transparent;border-color:var(--g);color:var(--g2)}
+.btn-o{border:2px solid rgba(255,255,255,.15);color:rgba(255,255,255,.55);padding:13px 24px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;font-family:var(--f-sans);background:transparent;transition:all .18s}
+.btn-o:hover{border-color:rgba(255,255,255,.4);color:var(--w)}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden;max-width:370px}
+.hstat{padding:18px;background:rgba(255,255,255,.03);text-align:center}
+.hstat-n{font-family:var(--f-serif);font-size:28px;font-weight:600;color:var(--g2)}
+.hstat-l{font-size:8px;color:rgba(255,255,255,.22);text-transform:uppercase;letter-spacing:.8px;margin-top:3px;font-family:var(--f-mono)}
+
+/* RATE WIDGET - WHITE */
+.rwidget{background:var(--w);min-height:640px;display:flex;flex-direction:column;justify-content:center;padding:40px 32px;position:relative;z-index:2;border-left:1px solid rgba(255,255,255,.06)}
+.rw-t{font-size:11px;font-weight:700;color:var(--t1);text-transform:uppercase;letter-spacing:.5px}
+.rw-s{font-size:8px;color:var(--t4);font-family:var(--f-mono);margin-top:2px;margin-bottom:8px}
+.rw-live{display:inline-flex;align-items:center;gap:5px;background:var(--gp);border:1px solid var(--gp2);border-radius:4px;padding:3px 8px;font-size:8px;font-weight:700;color:var(--g);letter-spacing:.5px;text-transform:uppercase;margin-bottom:20px}
+.rw-ld{width:5px;height:5px;border-radius:50%;background:var(--g);animation:pulse 1.5s ease-in-out infinite;flex-shrink:0}
+.rw-lbl{font-size:8px;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px;font-family:var(--f-mono)}
+.rw-row{display:grid;grid-template-columns:1fr 90px;gap:5px;margin-bottom:12px}
+.rw-in{height:44px;border-radius:8px;border:1.5px solid var(--bd2);padding:0 12px;font-size:15px;font-weight:500;color:var(--t1);font-family:var(--f-sans);outline:none;transition:border-color .12s;width:100%}
+.rw-in:focus{border-color:var(--g)}
+.rw-sel{height:44px;border-radius:8px;border:1.5px solid var(--bd2);padding:0 8px;font-size:10px;font-weight:500;color:var(--t1);background:var(--w2);outline:none;cursor:pointer;width:100%}
+.rw-arrow{text-align:center;margin:6px 0;color:var(--t4);font-size:16px}
+.rw-res{background:var(--dk);border-radius:10px;padding:16px;margin:10px 0 14px}
+.rw-rt{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.rw-rl{font-size:8px;color:rgba(255,255,255,.25);text-transform:uppercase;letter-spacing:.5px;font-family:var(--f-mono)}
+.rw-rb{background:rgba(0,166,81,.14);border:1px solid rgba(0,166,81,.22);color:var(--g2);font-size:8px;font-weight:700;padding:2px 7px;border-radius:4px;font-family:var(--f-mono)}
+.rw-rv{font-family:var(--f-serif);font-size:28px;font-weight:600;color:var(--g2)}
+.rw-rr{font-size:8px;color:rgba(255,255,255,.2);margin-top:5px;font-family:var(--f-mono)}
+.btn-rem{width:100%;background:var(--g);color:var(--w);border:none;padding:14px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--f-sans);letter-spacing:.8px;text-transform:uppercase;transition:background .12s;margin-bottom:8px}
+.btn-rem:hover{background:var(--g2)}
+.rw-note{font-size:8px;color:var(--t4);text-align:center;font-family:var(--f-mono);line-height:1.65}
+
+/* TRUST BAR - WHITE */
+.trust{background:var(--w2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:18px 52px;display:flex;align-items:center;width:100%}
+.tri{display:flex;align-items:center;gap:10px;flex:1;padding:0 20px;border-right:1px solid var(--bd)}
+.tri:first-child{padding-left:0}
+.tri:last-child{border-right:none}
+.tri-ic{width:32px;height:32px;border-radius:8px;background:var(--gp);border:1px solid var(--gp2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tri-t{font-size:11px;font-weight:700;color:var(--t1)}
+.tri-s{font-size:9px;color:var(--t3);font-family:var(--f-mono);margin-top:1px}
+
+/* SECTION COMMONS */
+.wsec{padding:80px 52px;width:100%}
+.stag{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--g);margin-bottom:12px;font-family:var(--f-mono)}
+.sh{font-family:var(--f-serif);font-size:40px;font-weight:700;line-height:1.1;margin-bottom:13px;color:var(--t1)}
+.sh em{color:var(--g);font-style:italic}
+.ss{font-size:14px;color:var(--t3);line-height:1.8;max-width:500px}
+
+/* ABOUT STRIP — dark + photo */
+.astrip{background:var(--dk);display:grid;grid-template-columns:1fr 1fr;width:100%;min-height:480px;overflow:hidden}
+.astrip-l{padding:72px 52px;display:flex;flex-direction:column;justify-content:center}
+.astrip-l .sh{color:var(--w);font-size:44px}
+.astrip-l .ss{color:rgba(255,255,255,.45);margin-top:12px;margin-bottom:28px}
+.astrip-r{position:relative;overflow:hidden}
+.astrip-r img{width:100%;height:100%;object-fit:cover;opacity:.7;transition:opacity .3s}
+.astrip-r::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(12,12,12,.4),transparent)}
+
+/* STEPS - BLACK BG */
+.steps{background:var(--dk2);padding:80px 52px;width:100%}
+.steps .sh{color:var(--w)}
+.steps .ss{color:rgba(255,255,255,.3)}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.05);border-radius:12px;overflow:hidden;margin-top:48px}
+.step{background:rgba(255,255,255,.025);padding:40px 32px;position:relative;overflow:hidden;transition:background .2s}
+.step:hover{background:rgba(255,255,255,.055)}
+.step::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g),transparent);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.step:hover::before{transform:scaleX(1)}
+.snum{font-family:var(--f-serif);font-size:72px;font-weight:700;color:rgba(0,122,61,.07);line-height:1;position:absolute;top:12px;right:20px}
+.sic{width:44px;height:44px;border-radius:11px;background:rgba(0,122,61,.1);border:1px solid rgba(0,122,61,.2);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.st{font-size:15px;font-weight:700;color:var(--w);margin-bottom:8px}
+.sd{font-size:12px;color:rgba(255,255,255,.52);line-height:1.8}
+
+/* FEATURES - WHITE */
+.feats{background:var(--w);padding:80px 52px;width:100%;border-top:1px solid var(--bd)}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.fcard{background:var(--w2);border:1px solid var(--bd);border-radius:12px;padding:28px 24px;position:relative;overflow:hidden;transition:all .2s}
+.fcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--g);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+.fcard:hover{border-color:rgba(0,122,61,.22);transform:translateY(-2px);background:var(--w)}
+.fcard:hover::after{transform:scaleX(1)}
+.fic{width:42px;height:42px;border-radius:10px;background:var(--gp);border:1px solid var(--gp2);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.ft{font-size:14px;font-weight:700;color:var(--t1);margin-bottom:7px}
+.fd{font-size:12px;color:var(--t3);line-height:1.8}
+
+/* RATES TABLE - BLACK HEADER, WHITE BODY */
+.rsec{background:var(--w2);padding:80px 52px;width:100%;border-top:1px solid var(--bd)}
+.rtw{background:var(--w);border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-top:36px}
+table.rt{width:100%;border-collapse:collapse}
+.rt thead tr{background:var(--dk)}
+.rt th{padding:13px 18px;font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.35);text-align:left;font-family:var(--f-mono)}
+.rt td{padding:14px 18px;border-bottom:1px solid var(--bd);font-size:13px;color:var(--t1);vertical-align:middle}
+.rt tr:last-child td{border-bottom:none}
+.rt tr:hover td{background:var(--gp)}
+.rcc{font-weight:600;font-size:13px}
+.rnum{font-family:var(--f-serif);font-size:18px;font-weight:600;color:var(--g);letter-spacing:-.3px}
+.mono{font-family:var(--f-mono);font-size:10px}
+.green{color:var(--g);font-weight:600}
+.badge{display:inline-flex;font-size:8px;font-weight:700;padding:2px 8px;border-radius:4px;font-family:var(--f-mono)}
+.bup{background:var(--gp);border:1px solid var(--gp2);color:var(--g)}
+.bdn{background:#FDEAEC;border:1px solid #F5C0C8;color:var(--r)}
+.sbtn{background:var(--w2);border:1px solid var(--bd2);color:var(--t3);padding:5px 14px;border-radius:5px;font-size:9px;font-weight:600;cursor:pointer;font-family:var(--f-sans);transition:all .12s;letter-spacing:.3px}
+.sbtn:hover{background:var(--g);border-color:var(--g);color:var(--w)}
+
+/* IMAGE SECTIONS */
+.imgstrip{display:grid;grid-template-columns:1fr 1fr;width:100%;min-height:420px;overflow:hidden}
+.imgstrip.rev{direction:rtl}
+.imgstrip.rev>*{direction:ltr}
+.imgstrip-img{position:relative;overflow:hidden}
+.imgstrip-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.imgstrip-img:hover img{transform:scale(1.03)}
+.imgstrip-img::after{content:'';position:absolute;inset:0;background:rgba(0,122,61,.08)}
+.imgstrip-copy{padding:60px 52px;display:flex;flex-direction:column;justify-content:center;background:var(--w)}
+.imgstrip-copy .sh{font-size:34px}
+.imgstrip-copy .ss{margin-top:10px;margin-bottom:24px}
+.stat-row{display:flex;gap:32px;margin-top:24px}
+.stat-box{padding:16px 20px;background:var(--w2);border:1px solid var(--bd);border-radius:10px;text-align:center;min-width:80px}
+.stat-box-n{font-family:var(--f-serif);font-size:28px;font-weight:700;color:var(--g)}
+.stat-box-l{font-size:9px;color:var(--t3);font-family:var(--f-mono);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+.dark-copy{background:var(--dk2)!important}
+.dark-copy .sh{color:var(--w)}
+.dark-copy .ss{color:rgba(255,255,255,.42)}
+
+/* MAP */
+.mapsec{background:var(--w);padding:80px 52px 0;width:100%;border-top:1px solid var(--bd)}
+.mapwrap{margin-top:36px;border-radius:12px;overflow:hidden;border:1px solid var(--bd);box-shadow:0 4px 20px rgba(0,0,0,.06)}
+#kwmap,#kwmap2{width:100%;height:480px;display:block}
+
+/* BRANCHES */
+.brsec{background:var(--w2);padding:44px 52px 80px;width:100%}
+.brgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.brcard{background:var(--w);border:1px solid var(--bd);border-radius:9px;padding:18px 16px;transition:all .18s;position:relative;overflow:hidden}
+.brcard:hover{border-color:rgba(0,122,61,.22);transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.brcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--g)}
+.br-a{font-size:8px;font-weight:700;color:var(--g);font-family:var(--f-mono);margin-bottom:4px;letter-spacing:.5px}
+.br-n{font-size:12px;font-weight:700;color:var(--t1);margin-bottom:3px}
+.br-d{font-size:9px;color:var(--t4);line-height:1.6;font-family:var(--f-mono)}
+
+/* TESTIMONIALS */
+.tsec{background:var(--w);padding:80px 52px;width:100%;border-top:1px solid var(--bd)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.tcard{background:var(--w2);border:1px solid var(--bd);border-radius:12px;padding:26px 22px;transition:all .2s;position:relative;overflow:hidden}
+.tcard:hover{box-shadow:0 8px 28px rgba(0,0,0,.07);transform:translateY(-2px)}
+.tcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--g),var(--g2));transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.tcard:hover::before{transform:scaleX(1)}
+.tqm{font-family:var(--f-serif);font-size:52px;color:var(--gp2);line-height:.5;margin-bottom:14px;display:block}
+.tq{font-family:var(--f-serif);font-size:13px;color:var(--t2);line-height:1.85;margin-bottom:20px;font-style:italic}
+.tauth{display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--bd)}
+.tav{width:36px;height:36px;border-radius:50%;background:var(--dk);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--g2);font-family:var(--f-mono);flex-shrink:0}
+.tn{font-size:12px;font-weight:700;color:var(--t1)}
+.tr2{font-size:9px;color:var(--t4);font-family:var(--f-mono);margin-top:1px}
+
+/* APP CTA */
+.appsec{background:var(--g);padding:68px 52px;width:100%;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.appsec h2{font-family:var(--f-serif);font-size:40px;font-weight:700;color:var(--w);line-height:1.1;margin-bottom:12px}
+.appsec p{font-size:14px;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:28px}
+.abtns{display:flex;gap:10px;flex-wrap:wrap}
+.abtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:11px 18px;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--w);cursor:pointer;transition:all .2s}
+.abtn:hover{background:rgba(255,255,255,.2)}
+.ab-l{font-size:8px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.5px}
+.ab-s{font-size:13px;font-weight:700}
+
+/* FOOTER */
+.footer{background:#060606;padding:56px 52px 24px;width:100%}
+.fgrid2{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.flogo img{height:42px;width:auto;object-fit:contain;filter:brightness(10) saturate(0);opacity:.65}
+.fbp{font-size:9px;color:#666;line-height:1.9;margin-top:13px;max-width:215px}
+.fcol h5{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--g2);margin-bottom:12px;font-family:var(--f-mono)}
+.fcol ul{list-style:none}
+.fcol ul li{margin-bottom:6px}
+.fcol ul a{font-size:9px;color:#555;text-decoration:none;cursor:pointer;transition:color .12s}
+.fcol ul a:hover{color:var(--g2)}
+.fbot{padding-top:14px;border-top:1px solid rgba(255,255,255,.04);display:flex;justify-content:space-between;align-items:center}
+.fcopy{font-size:8px;color:#444;font-family:var(--f-mono)}
+.cbk{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:5px 10px;font-size:8px;color:#666;font-family:var(--f-mono)}
+.cbk b{color:#888}
+
+/* INNER PAGE HERO */
+.phero{background:var(--dk);padding:64px 52px 52px;width:100%;position:relative;overflow:hidden}
+.phero::after{content:'';position:absolute;right:0;top:0;bottom:0;width:30%;background:linear-gradient(135deg,rgba(0,122,61,.07),transparent)}
+.phero .sh{color:var(--w);font-size:46px}
+.phero .ss{color:rgba(255,255,255,.3);margin-top:8px}
+
+/* CONTACT */
+.conbody{background:var(--w2);padding:56px 52px;width:100%}
+.congrid{display:grid;grid-template-columns:1.1fr 1fr;gap:52px}
+.fst{font-size:11px;font-weight:700;color:var(--t1);margin-bottom:16px;text-transform:uppercase;letter-spacing:.5px}
+.flbl{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--t3);display:block;margin-bottom:5px;font-family:var(--f-mono)}
+.finp{width:100%;height:42px;border:1.5px solid var(--bd2);border-radius:8px;padding:0 12px;font-size:12px;color:var(--t1);font-family:var(--f-sans);outline:none;background:var(--w);transition:border-color .12s;margin-bottom:11px}
+.finp:focus{border-color:var(--g)}
+.fta{width:100%;height:92px;border:1.5px solid var(--bd2);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--t1);font-family:var(--f-sans);outline:none;background:var(--w);resize:none;transition:border-color .12s;margin-bottom:11px}
+.fta:focus{border-color:var(--g)}
+.bsub{width:100%;background:var(--g);color:var(--w);border:none;padding:13px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--f-sans);letter-spacing:.8px;text-transform:uppercase;transition:background .12s}
+.bsub:hover{background:var(--g2)}
+.icard{background:var(--w);border:1px solid var(--bd);border-radius:9px;padding:17px;margin-bottom:11px;display:flex;align-items:flex-start;gap:12px}
+.icard-ic{width:36px;height:36px;border-radius:9px;background:var(--gp);border:1px solid var(--gp2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icard-t{font-size:11px;font-weight:700;color:var(--t1);margin-bottom:4px}
+.icard-v{font-size:9px;color:var(--t3);line-height:1.7;font-family:var(--f-mono)}
+
+/* ABOUT */
+.ahero{background:var(--dk);padding:64px 52px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;width:100%}
+.ahero .sh{color:var(--w);font-size:44px}
+.ahero .ss{color:rgba(255,255,255,.3);margin-top:12px}
+.ahero-img img{width:100%;height:300px;object-fit:cover;border-radius:12px;opacity:.82}
+.tlsec{background:var(--w2);padding:80px 52px;width:100%}
+.tl{position:relative;padding-left:36px;margin-top:44px}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--g),transparent)}
+.tlit{position:relative;margin-bottom:36px;padding-bottom:36px;border-bottom:1px solid var(--bd)}
+.tlit:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.tldot{position:absolute;left:-39px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--g);border:2px solid var(--w2)}
+.tly{font-size:9px;font-weight:700;color:var(--g);font-family:var(--f-mono);margin-bottom:5px;letter-spacing:.8px}
+.tlt{font-size:15px;font-weight:700;color:var(--t1);margin-bottom:5px}
+.tld{font-size:12px;color:#5A5A5A;line-height:1.8}
+.valsec{background:var(--dk2);padding:80px 52px;width:100%}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.vcard{border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:28px 24px;position:relative;overflow:hidden;transition:all .2s}
+.vcard:hover{background:rgba(255,255,255,.03)}
+.vcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--g)}
+.vn{font-family:var(--f-serif);font-size:44px;font-weight:700;color:rgba(0,122,61,.1);line-height:1;margin-bottom:10px}
+.vt{font-size:14px;font-weight:700;color:var(--w);margin-bottom:7px}
+.vd{font-size:11px;color:rgba(255,255,255,.5);line-height:1.8}
+
+/* ══ FLOATING CHAT BUTTON + WINDOW ══
+   Fixed inside the device frame */
+.chat-fab{
+  position:fixed;bottom:32px;right:32px;
+  width:60px;height:60px;border-radius:50%;
+  background:var(--g);
+  border:none;
+  box-shadow:0 8px 32px rgba(0,122,61,.55),0 2px 8px rgba(0,0,0,.3);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:99999;
+  transition:all .22s;
+  outline:none;
+}
+.chat-fab:hover{background:var(--g2);transform:scale(1.08)}
+.chat-fab svg{width:28px;height:28px;fill:white}
+.chat-fab .fab-ring{
+  position:absolute;top:-4px;right:-4px;
+  width:16px;height:16px;border-radius:50%;
+  background:#22E06A;border:2.5px solid var(--w);
+  animation:pulse 1.8s ease-in-out infinite;
+}
+.chat-window{
+  position:fixed;bottom:108px;right:32px;
+  width:380px;
+  background:var(--w);
+  border:1px solid var(--bd);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.04);
+  z-index:99998;
+  visibility:hidden;
+  display:flex;
+  flex-direction:column;
+  max-height:540px;
+  transform:translateY(14px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .22s ease, transform .22s ease, visibility 0s linear .22s;
+}
+.chat-window.open{
+  visibility:visible;
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+  transition:opacity .22s ease, transform .22s ease, visibility 0s linear 0s;
+}
+.cw-header{
+  background:var(--g);
+  padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.cw-hd-left{display:flex;align-items:center;gap:10px}
+.cw-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.16);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  position:relative;
+}
+.cw-avatar svg{width:20px;height:20px;fill:white}
+.cw-online{position:absolute;bottom:0;right:0;width:11px;height:11px;border-radius:50%;background:#7FFFC4;border:2.5px solid var(--g)}
+.cw-name{font-size:13px;font-weight:700;color:var(--w)}
+.cw-status{font-size:9px;color:rgba(255,255,255,.65);font-family:var(--f-mono);margin-top:1px}
+.cw-close{
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(255,255,255,.14);border:none;
+  color:var(--w);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;transition:background .12s;
+  line-height:1;font-weight:300;
+}
+.cw-close:hover{background:rgba(255,255,255,.24)}
+.cw-msgs{
+  flex:1;overflow-y:auto;padding:16px;
+  display:flex;flex-direction:column;gap:9px;
+  min-height:200px;background:var(--w);
+}
+.cw-msgs::-webkit-scrollbar{width:3px}
+.cw-msgs::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px}
+.cw-m{max-width:90%;padding:10px 13px;font-size:11.5px;line-height:1.65;border-radius:4px 12px 12px 12px}
+.cw-m.bot{background:var(--w2);color:var(--t2);border:1px solid var(--bd);border-left:2px solid var(--g);align-self:flex-start}
+.cw-m.bot b{color:var(--g)}
+.cw-m.usr{background:var(--g);color:var(--w);border-radius:12px 4px 12px 12px;align-self:flex-end;font-weight:500}
+.cw-m.typing{background:var(--w2);color:var(--t4);align-self:flex-start;border:1px solid var(--bd);border-radius:4px 12px 12px 12px}
+.cw-chips{padding:8px 14px;display:flex;flex-wrap:wrap;gap:5px;border-top:1px solid var(--bd);background:var(--w);flex-shrink:0}
+.cw-chip{background:var(--w2);border:1px solid var(--bd);color:var(--t3);font-size:9px;padding:4px 10px;border-radius:12px;cursor:pointer;transition:all .12s;font-family:var(--f-mono);white-space:nowrap}
+.cw-chip:hover{border-color:var(--g);color:var(--g);background:var(--gp)}
+.cw-input-row{padding:10px 14px;border-top:1px solid var(--bd);display:flex;gap:7px;align-items:flex-end;background:var(--w);flex-shrink:0}
+.cw-input{flex:1;background:var(--w2);border:1.5px solid var(--bd2);border-radius:10px;padding:9px 12px;font-size:11.5px;color:var(--t1);resize:none;font-family:var(--f-sans);outline:none;min-height:38px;max-height:80px;transition:border-color .12s;line-height:1.4}
+.cw-input:focus{border-color:var(--g)}
+.cw-input::placeholder{color:var(--t4)}
+.cw-send{width:36px;height:36px;background:var(--g);border:none;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .12s}
+.cw-send:hover{background:var(--g2)}
+
+/* Clone shell: render the KIECO website directly */
+html,body{overflow:auto;background:var(--w)}
+.clone-shell{min-height:100vh;width:100%;background:var(--w)}
+.site-frame{width:100%;min-height:100vh;background:var(--w)}
+.site-frame #screen{min-height:100vh}
+.site-frame .nav{position:sticky;top:0}
+.site-frame .hero{min-height:calc(100vh - 72px)}
+.site-frame .hero-l,.site-frame .rwidget{min-height:calc(100vh - 72px)}
+</style>
 </head>
 <body>
+<div class="clone-shell">
 
-    <!-- Currency Ticker -->
-    <div class="ticker-wrap">
-        <div class="ticker" id="marqueerate">
-            <div class="ticker-item"><i class="fa fa-money-bill-wave"></i> USD/KWD: 0.307</div>
-            <div class="ticker-item"><i class="fa fa-money-bill-wave"></i> EUR/KWD: 0.332</div>
-            <div class="ticker-item"><i class="fa fa-money-bill-wave"></i> GBP/KWD: 0.389</div>
-            <div class="ticker-item"><i class="fa fa-money-bill-wave"></i> INR/KWD: 27.15</div>
-            <div class="ticker-item"><i class="fa fa-money-bill-wave"></i> PKR/KWD: 85.50</div>
-            <div class="ticker-item"><i class="fa fa-money-bill-wave"></i> PHP/KWD: 17.20</div>
-            <div class="ticker-item"><i class="fa fa-money-bill-wave"></i> USD/KWD: 0.307</div>
-            <div class="ticker-item"><i class="fa fa-money-bill-wave"></i> EUR/KWD: 0.332</div>
-            <div class="ticker-item"><i class="fa fa-money-bill-wave"></i> GBP/KWD: 0.389</div>
-            <div class="ticker-item"><i class="fa fa-money-bill-wave"></i> INR/KWD: 27.15</div>
-            <div class="ticker-item"><i class="fa fa-money-bill-wave"></i> PKR/KWD: 85.50</div>
-            <div class="ticker-item"><i class="fa fa-money-bill-wave"></i> PHP/KWD: 17.20</div>
-        </div>
+  <div class="site-frame">
+    <span id="pgName" hidden>Home</span>
+    <div id="screen"></div>
+  </div>
+
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var LOGO="data:image/png;base64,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";
+var BR=[{n:"Safat Branch",a:"SAFAT",addr:"Al-Safat, Kuwait City",lat:29.3697,lng:47.9783},{n:"Fahaheel Branch",a:"FAHAHEEL",addr:"Fahaheel, Ahmadi Governorate",lat:29.084,lng:48.138},{n:"Jleeb Al-Shuyoukh",a:"JLEEB",addr:"Jleeb Al-Shuyoukh, Farwaniya",lat:29.29,lng:47.95},{n:"Salmiya Branch",a:"SALMIYA",addr:"Salmiya, Hawalli",lat:29.3375,lng:48.078},{n:"Maliya Branch",a:"MALIYA",addr:"Maliya, Kuwait",lat:29.36,lng:47.99},{n:"Jahra Branch",a:"JAHRA",addr:"Al-Jahra, Jahra Governorate",lat:29.3378,lng:47.658},{n:"Farwaniya Branch",a:"FARWANIYA",addr:"Farwaniya Governorate",lat:29.2744,lng:47.9595},{n:"Mahboula Branch",a:"MAHBOULA",addr:"Mahboula, Ahmadi",lat:29.053,lng:48.137},{n:"Khaitan Branch",a:"KHAITAN",addr:"Khaitan, Farwaniya",lat:29.302,lng:47.96},{n:"Souq Al Sabah",a:"SOUQ AL SABAH",addr:"Souq Al Sabah, Fahaheel",lat:29.087,lng:48.133},{n:"Souk Al-Mubarakiya",a:"MUBARAKIYA",addr:"Mubarakiya Market, Kuwait City",lat:29.373,lng:47.977}];
+var RATE_ROWS='<tr><td class="rcc"><strong>India</strong></td><td class="mono green">INR</td><td><span class="rnum">275.40</span></td><td><span class="badge bup">+0.8%</span></td><td><button class="sbtn">Send</button></td></tr><tr><td class="rcc"><strong>Pakistan</strong></td><td class="mono green">PKR</td><td><span class="rnum">340.00</span></td><td><span class="badge bup">+1.2%</span></td><td><button class="sbtn">Send</button></td></tr><tr><td class="rcc"><strong>Bangladesh</strong></td><td class="mono green">BDT</td><td><span class="rnum">322.00</span></td><td><span class="badge bup">+0.4%</span></td><td><button class="sbtn">Send</button></td></tr><tr><td class="rcc"><strong>Nepal</strong></td><td class="mono green">NPR</td><td><span class="rnum">330.00</span></td><td><span class="badge bup">+0.6%</span></td><td><button class="sbtn">Send</button></td></tr><tr><td class="rcc"><strong>Philippines</strong></td><td class="mono green">PHP</td><td><span class="rnum">291.00</span></td><td><span class="badge bup">+0.3%</span></td><td><button class="sbtn">Send</button></td></tr><tr><td class="rcc"><strong>Egypt</strong></td><td class="mono green">EGP</td><td><span class="rnum">155.00</span></td><td><span class="badge bup">+0.2%</span></td><td><button class="sbtn">Send</button></td></tr><tr><td class="rcc"><strong>Sri Lanka</strong></td><td class="mono green">LKR</td><td><span class="rnum">940.00</span></td><td><span class="badge bup">+1.1%</span></td><td><button class="sbtn">Send</button></td></tr><tr><td class="rcc"><strong>USA</strong></td><td class="mono green">USD</td><td><span class="rnum">0.327</span></td><td><span class="badge bup">+0.1%</span></td><td><button class="sbtn">Send</button></td></tr><tr><td class="rcc"><strong>UK</strong></td><td class="mono green">GBP</td><td><span class="rnum">0.258</span></td><td><span class="badge bdn">-0.2%</span></td><td><button class="sbtn">Send</button></td></tr><tr><td class="rcc"><strong>Eurozone</strong></td><td class="mono green">EUR</td><td><span class="rnum">0.300</span></td><td><span class="badge bup">+0.05%</span></td><td><button class="sbtn">Send</button></td></tr>';
+
+var PAGES=[
+  {id:0,name:"Home",      layers:["Flag","Nav","Hero + Rate widget","Trust bar","About strip","How it works","Features","Rates table","Image panels","Branch map","Branch cards","Testimonials","App CTA","Footer","Chat FAB"]},
+  {id:1,name:"Rates",     layers:["Nav","Page hero","Full rates table","Disclaimer","Footer","Chat FAB"]},
+  {id:2,name:"Branches",  layers:["Nav","Page hero","Interactive map","Branch cards","Footer","Chat FAB"]},
+  {id:3,name:"Contact",   layers:["Nav","Page hero","Contact form","Info cards","Footer","Chat FAB"]},
+  {id:4,name:"About",     layers:["Nav","About hero","Timeline","Values","Image strip","Footer","Chat FAB"]}
+];
+var PIC=["&#9632;","&#9650;","&#9679;","&#9651;","&#9675;"];
+var curP=0,zm=0.75,lmap=null;
+
+function ic(d){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#007A3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';}
+var I={
+  shield:ic("<path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/>"),
+  bolt:  ic("<path d='M13 2L3 14h9l-1 8 10-12h-9z'/>"),
+  globe: ic("<circle cx='12' cy='12' r='10'/><line x1='2' y1='12' x2='22' y2='12'/><path d='M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z'/>"),
+  phone: ic("<path d='M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.29 6.29l1.27-.82a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z'/>"),
+  mail:  ic("<path d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'/><polyline points='22,6 12,13 2,6'/>"),
+  map:   ic("<polygon points='1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6'/><line x1='8' y1='2' x2='8' y2='18'/><line x1='16' y1='6' x2='16' y2='22'/>"),
+  clock: ic("<circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/>"),
+  user:  ic("<path d='M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2'/><circle cx='12' cy='7' r='4'/>"),
+  check: ic("<polyline points='20 6 9 17 4 12'/>"),
+  send2: ic("<line x1='22' y1='2' x2='11' y2='13'/><polygon points='22 2 15 22 11 13 2 9 22 2'/>"),
+  corp:  ic("<rect x='2' y='7' width='20' height='14' rx='2'/><path d='M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16'/>"),
+  mob:   ic("<rect x='5' y='2' width='14' height='20' rx='2'/><line x1='12' y1='18' x2='12.01' y2='18'/>"),
+  chat2: '<svg viewBox="0 0 24 24" fill="white"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>'
+};
+
+/* ─── SHARED BLOCKS ─── */
+function nav(a){
+  var ls=[["Home",0],["Rates",1],["Branches",2],["Contact",3],["About",4]];
+  return '<div class="flag"><div class="fg"></div><div class="fw"></div><div class="fr"></div><div class="fk"></div></div>'
+   +'<nav class="nav"><div class="nav-logo"><img src="'+LOGO+'" alt="KIECO"></div>'
+   +'<div class="nav-links">'+ls.map(function(l){return '<span class="nav-a'+(l[1]===a?' on':'')+'" onclick="goto('+l[1]+')">'+l[0]+'</span>';}).join('')+'</div>'
+   +'<button class="nav-cta">Remit Now</button></nav>';
+}
+
+function foot(){
+  return '<div class="footer"><div class="fgrid2">'
+   +'<div><div class="flogo"><img src="'+LOGO+'" alt="KIECO"></div><p class="fbp">Kuwait India Exchange Co. — established 1979. Licensed by the Central Bank of Kuwait. SBI affiliated. Built on your trust since inception.</p></div>'
+   +'<div class="fcol"><h5>Services</h5><ul><li><a>Online Remittance</a></li><li><a>Currency Exchange</a></li><li><a>Corporate Transfers</a></li><li><a>Bill Payments</a></li></ul></div>'
+   +'<div class="fcol"><h5>Company</h5><ul><li><a onclick="goto(4)">About KIECO</a></li><li><a onclick="goto(2)">Branches</a></li><li><a>Careers</a></li><li><a>News</a></li></ul></div>'
+   +'<div class="fcol"><h5>Support</h5><ul><li><a onclick="goto(3)">Contact Us</a></li><li><a>FAQ</a></li><li><a>Privacy Policy</a></li><li><a>Terms</a></li></ul></div>'
+   +'</div><div class="fbot"><span class="fcopy">&copy; 2025 Kuwait India Exchange Co. All rights reserved.</span>'
+   +'<div class="cbk">Licensed by &nbsp;<b>Central Bank of Kuwait</b></div></div></div>';
+}
+
+function rw(){
+  return '<div class="rwidget">'
+   +'<div class="rw-t">Exchange Rate Calculator</div>'
+   +'<div class="rw-s">live rates &nbsp;// &nbsp;updated every 60s</div>'
+   +'<div class="rw-live"><div class="rw-ld"></div>LIVE</div>'
+   +'<div class="rw-lbl">You send</div>'
+   +'<div class="rw-row"><input class="rw-in" type="number" value="100" id="rwa" oninput="cr()"><select class="rw-sel" disabled><option>KWD</option></select></div>'
+   +'<div class="rw-arrow">&#8595;</div>'
+   +'<div class="rw-lbl">They receive</div>'
+   +'<div class="rw-row"><input class="rw-in" id="rwb" value="27,540" readonly style="background:#F7F8F6;color:#007A3D;font-weight:600">'
+   +'<select class="rw-sel" id="rws" onchange="cr()">'
+   +'<option value="275.40">INR - India</option><option value="340.00">PKR - Pakistan</option>'
+   +'<option value="322.00">BDT - Bangladesh</option><option value="330.00">NPR - Nepal</option>'
+   +'<option value="291.00">PHP - Philippines</option><option value="155.00">EGP - Egypt</option>'
+   +'<option value="940.00">LKR - Sri Lanka</option><option value="0.327">USD - USA</option>'
+   +'</select></div>'
+   +'<div class="rw-res">'
+   +'<div class="rw-rt"><div class="rw-rl">Rate per 1 KWD</div><div class="rw-rb">Best Rate Today</div></div>'
+   +'<div class="rw-rv" id="rwr">275.40</div>'
+   +'<div class="rw-rr">1 KWD = <span id="rwrs">275.40</span> INR &nbsp;// &nbsp;No hidden fees</div></div>'
+   +'<button class="btn-rem">Send Money Now &rarr;</button>'
+   +'<div class="rw-note">Rates indicative. Final rate confirmed at transaction.<br>No fees on online remittances above KWD 50.</div>'
+   +'</div>';
+}
+
+/* Floating chat FAB + window — fixed position, always visible */
+function fabHTML(){
+  return '<button class="chat-fab" id="chatFab" onclick="toggleChat()" aria-label="Open KIECO Assistant">'
+   +'<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>'
+   +'<div class="fab-ring"></div>'
+   +'</button>'
+   +'<div class="chat-window" id="chatWin">'
+   +'<div class="cw-header">'
+   +'<div class="cw-hd-left">'
+   +'<div class="cw-avatar"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><div class="cw-online"></div></div>'
+   +'<div><div class="cw-name">KIECO Assistant</div><div class="cw-status">Online &bull; Replies instantly</div></div>'
+   +'</div>'
+   +'<button class="cw-close" onclick="toggleChat()" aria-label="Close chat">&#10005;</button>'
+   +'</div>'
+   +'<div class="cw-msgs" id="cwMsgs">'
+   +'<div class="cw-m bot">Hi! I\'m the <b>KIECO Assistant</b>. Ask me about today\'s live rates, nearest branches, how to send money online, or how to reach our customer care team.</div>'
+   +'</div>'
+   +'<div class="cw-chips">'
+   +'<div class="cw-chip" onclick="cwQ(\'Today INR rate?\')">INR rate</div>'
+   +'<div class="cw-chip" onclick="cwQ(\'Find nearest branch\')">Find branch</div>'
+   +'<div class="cw-chip" onclick="cwQ(\'Customer care number\')">Care number</div>'
+   +'<div class="cw-chip" onclick="cwQ(\'How to send money online?\')">Send online</div>'
+   +'<div class="cw-chip" onclick="cwQ(\'Any transfer fees?\')">Fees</div>'
+   +'</div>'
+   +'<div class="cw-input-row">'
+   +'<textarea class="cw-input" id="cwInp" placeholder="Ask about rates, branches, services..." onkeydown="cwKey(event)" rows="1"></textarea>'
+   +'<button class="cw-send" onclick="sendCW()"><svg viewBox="0 0 24 24" width="15" height="15" fill="white"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg></button>'
+   +'</div>'
+   +'</div>';
+}
+
+function brcards(){
+  return BR.map(function(b){
+    return '<div class="brcard"><div class="br-a">'+b.a+'</div><div class="br-n">'+b.n+'</div><div class="br-d">'+b.addr+'</div></div>';
+  }).join('');
+}
+
+/* ─── HOME PAGE ─── */
+function buildHome(){
+  return nav(0)
+   +'<div class="hero">'
+   +'<div class="hero-bg"><img src="https://images.unsplash.com/photo-1634542984003-e0fb8e200320?w=1400&q=80&auto=format" alt="Kuwait skyline"><div class="hero-ov"></div></div>'
+   +'<div class="hero-l">'
+   +'<div class="eyebrow"><div class="eyedot"></div><div class="eyetxt">Since 1979 &mdash; Central Bank of Kuwait Licensed</div></div>'
+   +'<h1 class="h1">Kuwait\'s Most Trusted<em>Money Exchange</em></h1>'
+   +'<p class="hsub">Fast, secure, and transparent international remittances. Backed by SBI and serving Kuwait\'s expatriate community for over 45 years.</p>'
+   +'<div class="hbtns"><button class="btn-p">Start Transferring</button><button class="btn-o" onclick="goto(1)">View Live Rates</button></div>'
+   +'<div class="hstats"><div class="hstat"><div class="hstat-n">45+</div><div class="hstat-l">Years</div></div>'
+   +'<div class="hstat"><div class="hstat-n">11</div><div class="hstat-l">Branches</div></div>'
+   +'<div class="hstat"><div class="hstat-n">24/7</div><div class="hstat-l">Online</div></div></div>'
+   +'</div>'+rw()+'</div>'
+   /* TRUST BAR */
+   +'<div class="trust">'
+   +'<div class="tri"><div class="tri-ic">'+I.shield+'</div><div><div class="tri-t">CBK Licensed</div><div class="tri-s">Central Bank of Kuwait</div></div></div>'
+   +'<div class="tri"><div class="tri-ic">'+I.bolt+'</div><div><div class="tri-t">Instant Credit</div><div class="tri-s">Partner banks in minutes</div></div></div>'
+   +'<div class="tri"><div class="tri-ic">'+I.globe+'</div><div><div class="tri-t">Worldwide</div><div class="tri-s">150+ countries</div></div></div>'
+   +'<div class="tri"><div class="tri-ic">'+I.shield+'</div><div><div class="tri-t">SBI Affiliated</div><div class="tri-s">State Bank of India</div></div></div>'
+   +'<div class="tri"><div class="tri-ic">'+I.mob+'</div><div><div class="tri-t">Mobile App</div><div class="tri-s">iOS &amp; Android</div></div></div>'
+   +'</div>'
+   /* ABOUT STRIP — dark photo section */
+   +'<div class="astrip">'
+   +'<div class="astrip-l">'
+   +'<div class="stag" style="color:#00A651">Our story</div>'
+   +'<div class="sh" style="color:#fff;font-size:38px">Built on your<br><em style="color:#00A651">trust</em> since 1979</div>'
+   +'<p class="ss" style="color:rgba(255,255,255,.58);margin-top:12px;margin-bottom:28px">Founded by State Bank of India, KIECO has served Kuwait\'s expatriate community for over four decades — with transparency, speed, and genuine care.</p>'
+   +'<div class="stat-row">'
+   +'<div class="stat-box" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)"><div class="stat-box-n">45+</div><div class="stat-box-l" style="color:rgba(255,255,255,.3)">Years</div></div>'
+   +'<div class="stat-box" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)"><div class="stat-box-n">11</div><div class="stat-box-l" style="color:rgba(255,255,255,.3)">Branches</div></div>'
+   +'<div class="stat-box" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)"><div class="stat-box-n">500K+</div><div class="stat-box-l" style="color:rgba(255,255,255,.3)">Transfers/yr</div></div>'
+   +'</div>'
+   +'</div>'
+   +'<div class="astrip-r"><img src="https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=700&q=80&auto=format" alt="Kuwait trading heritage"></div>'
+   +'</div>'
+   /* STEPS */
+   +'<div class="steps"><div class="stag">How it works</div><div class="sh" style="color:#fff">Send money in <em>3 steps</em></div>'
+   +'<div class="sgrid">'
+   +'<div class="step"><div class="snum">01</div><div class="sic">'+I.user+'</div><div class="st">Register or Sign In</div><div class="sd">Create your secure profile in under 2 minutes, or sign in instantly via app or web portal with biometric authentication.</div></div>'
+   +'<div class="step"><div class="snum">02</div><div class="sic">'+I.check+'</div><div class="st">Enter Transfer Details</div><div class="sd">Select recipient, enter amount, choose delivery method — bank account, cash pickup, or mobile wallet. Lock the live rate.</div></div>'
+   +'<div class="step"><div class="snum">03</div><div class="sic">'+I.send2+'</div><div class="st">Pay &amp; Track</div><div class="sd">Pay by card or bank transfer. Receive real-time SMS and app notifications at every stage until your recipient confirms.</div></div>'
+   +'</div></div>'
+   /* FEATURES */
+   +'<div class="feats"><div class="stag">Why KIECO</div><div class="sh">Built on your <em>trust</em></div>'
+   +'<div class="ss">45 years of serving Kuwait\'s expatriate community — with the reliability of a bank and the speed of fintech.</div>'
+   +'<div class="fgrid">'
+   +'<div class="fcard"><div class="fic">'+I.shield+'</div><div class="ft">SBI Heritage</div><div class="fd">Founded by State Bank of India, managed by ex-SBI officials — institutional credibility built over 45 years that no competitor can replicate.</div></div>'
+   +'<div class="fcard"><div class="fic">'+I.bolt+'</div><div class="ft">Transparent Rates</div><div class="fd">What you see is exactly what your family receives. No hidden charges, no surprises — competitive rates every time.</div></div>'
+   +'<div class="fcard"><div class="fic">'+I.globe+'</div><div class="ft">Instant Credit</div><div class="fd">Transfers credited within minutes to SBI and partner bank accounts. Same-day delivery to hundreds of networks worldwide.</div></div>'
+   +'<div class="fcard"><div class="fic">'+I.corp+'</div><div class="ft">Corporate Solutions</div><div class="fd">Dedicated corporate desk for trade finance, payroll processing, and bulk transfers with enterprise-grade precision.</div></div>'
+   +'<div class="fcard"><div class="fic">'+I.mob+'</div><div class="ft">24/7 Digital Access</div><div class="fd">Transfer anytime from our iOS/Android app or remit.kiecokw.com. Live tracking on every transaction around the clock.</div></div>'
+   +'<div class="fcard"><div class="fic">'+I.map+'</div><div class="ft">11 Kuwait Branches</div><div class="fd">Walk-in branches across all Kuwait governorates — Safat, Salmiya, Fahaheel, Farwaniya, Jahra and more.</div></div>'
+   +'</div></div>'
+   /* RATES TABLE */
+   +'<div class="rsec"><div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px">'
+   +'<div><div class="stag">Live rates</div><div class="sh">Today\'s <em>exchange rates</em></div></div>'
+   +'<button class="sbtn" onclick="goto(1)" style="height:auto;padding:9px 18px;font-size:10px">View All &rarr;</button></div>'
+   +'<div class="rtw"><table class="rt"><thead><tr>'
+   +'<th>Country</th><th>Currency</th><th>Rate / 1 KWD</th><th>24h Change</th><th></th>'
+   +'</tr></thead><tbody>'+RATE_ROWS+'</tbody></table></div></div>'
+   /* IMAGE PANELS */
+   +'<div class="imgstrip">'
+   +'<div class="imgstrip-img"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&q=80&auto=format" alt="Digital banking"></div>'
+   +'<div class="imgstrip-copy">'
+   +'<div class="stag">Digital first</div>'
+   +'<div class="sh" style="font-size:34px">Transfer money<br>from <em>anywhere</em></div>'
+   +'<p class="ss" style="margin-top:10px;margin-bottom:24px">Our app and web portal let you send money, track transfers, and manage recipients 24 hours a day — from wherever you are in Kuwait.</p>'
+   +'<button class="btn-p" style="display:inline-flex;width:auto">Download the App &rarr;</button>'
+   +'</div></div>'
+   +'<div class="imgstrip rev">'
+   +'<div class="imgstrip-img"><img src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=700&q=80&auto=format" alt="Customer service"></div>'
+   +'<div class="imgstrip-copy dark-copy">'
+   +'<div class="stag" style="color:#00A651">Our people</div>'
+   +'<div class="sh" style="font-size:34px;color:#fff">Multilingual<br>staff at <em style="color:#00A651">every branch</em></div>'
+   +'<p class="ss" style="margin-top:10px;margin-bottom:0">Arabic, English, Hindi, Urdu, Tagalog — our staff speak your language and understand your needs. Visit any of our 11 branches across Kuwait.</p>'
+   +'</div></div>'
+   /* MAP */
+   +'<div class="mapsec"><div class="stag">Branch network</div><div class="sh">11 branches across <em>Kuwait</em></div>'
+   +'<div class="ss">From Jahra to Mahboula — a KIECO branch is always nearby. Click any pin for branch details.</div>'
+   +'<div class="mapwrap"><div id="kwmap"></div></div></div>'
+   /* BRANCH CARDS */
+   +'<div class="brsec"><div class="stag">All locations</div><div class="brgrid">'+brcards()+'</div></div>'
+   /* TESTIMONIALS */
+   +'<div class="tsec"><div class="stag">Customer voices</div><div class="sh">Trusted for <em>generations</em></div>'
+   +'<div class="tgrid">'
+   +'<div class="tcard"><div class="tqm">"</div><div class="tq">Kuwait India has served the Indian overseas community since 1981 with remarkable consistency. The trust built over four decades is truly extraordinary and unmatched anywhere else.</div><div class="tauth"><div class="tav">SK</div><div><div class="tn">S.A. Katabjiwala</div><div class="tr2">Businessman // Kuwait since 1981</div></div></div></div>'
+   +'<div class="tcard"><div class="tqm">"</div><div class="tq">The customer service culture here is so deeply rooted that no customer would ever want to leave. I have never seen this level of personal service anywhere, including at SBI itself.</div><div class="tauth"><div class="tav">KV</div><div><div class="tn">Kanna Vemprala</div><div class="tr2">Ex-VP // Alghanim Industries</div></div></div></div>'
+   +'<div class="tcard"><div class="tqm">"</div><div class="tq">Nothing is ever too difficult for the KIECO team. The executives are a mine of information and experience. After thirty years I still feel like a VIP every single visit.</div><div class="tauth"><div class="tav">NM</div><div><div class="tn">N.C. Mohandoss</div><div class="tr2">Founder // Frontliners Association</div></div></div></div>'
+   +'</div></div>'
+   /* APP CTA */
+   +'<div class="appsec"><div>'
+   +'<h2>Transfer in seconds.<br>Anytime. Anywhere.</h2>'
+   +'<p>The KIECO app brings full exchange power to your fingertips. Live rates, saved recipients, real-time tracking — 24/7, 365 days a year.</p>'
+   +'<div class="abtns"><a class="abtn" href="#"><div><div class="ab-l">Download on the</div><div class="ab-s">App Store</div></div></a>'
+   +'<a class="abtn" href="#"><div><div class="ab-l">Get it on</div><div class="ab-s">Google Play</div></div></a></div></div>'
+   +'<div><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=360&q=80&auto=format" style="height:240px;border-radius:14px;object-fit:cover;display:block;opacity:.9" alt="Mobile app"></div>'
+   +'</div>'
+   +foot()
+}
+
+/* ─── RATES PAGE ─── */
+function buildRates(){
+  var now=new Date().toLocaleTimeString('en-KW',{hour:'2-digit',minute:'2-digit'});
+  return nav(1)
+   +'<div class="phero"><div class="stag">Live market rates</div><div class="sh">Exchange <em>Rates</em></div>'
+   +'<div class="ss">Rates refresh every 60 seconds from live market feeds. Updated: today at '+now+'</div></div>'
+   +'<div class="wsec" style="background:#F7F8F6;padding-top:52px">'
+   +'<table style="width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #E8E8E4">'
+   +'<thead><tr style="background:#0C0C0C">'
+   +'<th style="padding:14px 18px;font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);text-align:left;font-family:JetBrains Mono,monospace">Country</th>'
+   +'<th style="padding:14px 18px;font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);text-align:left;font-family:JetBrains Mono,monospace">Currency</th>'
+   +'<th style="padding:14px 18px;font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);text-align:left;font-family:JetBrains Mono,monospace">Rate / 1 KWD</th>'
+   +'<th style="padding:14px 18px;font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);text-align:left;font-family:JetBrains Mono,monospace">24h Change</th>'
+   +'<th style="padding:14px 18px;font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,.3);text-align:left;font-family:JetBrains Mono,monospace">Action</th>'
+   +'</tr></thead><tbody>'+RATE_ROWS+'</tbody></table>'
+   +'<div style="margin-top:14px;padding:13px 16px;background:#EAF5EE;border:1px solid #C5E8D1;border-radius:8px;font-size:9px;color:#007A3D;font-family:JetBrains Mono,monospace;line-height:1.8">Rates indicative. Final rate confirmed at transaction time. No fees on online remittances above KWD 50. Licensed by Central Bank of Kuwait (CBK).</div>'
+   +'</div>'+foot()
+}
+
+/* ─── BRANCHES PAGE ─── */
+function buildBranch(){
+  return nav(2)
+   +'<div class="phero"><div class="stag">11 locations across Kuwait</div><div class="sh">Branch <em>Locator</em></div>'
+   +'<div class="ss">Open Saturday–Thursday 8AM–8PM. Some branches open Friday afternoon. Click any pin on the map for branch details.</div></div>'
+   +'<div class="mapsec" style="padding-bottom:52px"><div class="mapwrap"><div id="kwmap2"></div></div></div>'
+   +'<div class="brsec" style="padding-top:32px"><div class="stag">All branches</div><div class="brgrid">'+brcards()+'</div></div>'
+   +foot()
+}
+
+/* ─── CONTACT PAGE ─── */
+function buildContact(){
+  return nav(3)
+   +'<div class="phero"><div class="stag">Get in touch</div><div class="sh">Contact <em>KIECO</em></div>'
+   +'<div class="ss">Our customer care team responds within 1 business hour. Call our 24/7 hotline for urgent transfer issues.</div></div>'
+   +'<div class="conbody"><div class="congrid"><div>'
+   +'<div class="fst">Send us a message</div>'
+   +'<label class="flbl">Full name</label><input class="finp" placeholder="Your full name">'
+   +'<label class="flbl">Email address</label><input class="finp" type="email" placeholder="email@example.com">'
+   +'<label class="flbl">Phone number</label><input class="finp" placeholder="+965 XXXX XXXX">'
+   +'<label class="flbl">Subject</label><select class="finp" style="cursor:pointer"><option>General inquiry</option><option>Transfer issue</option><option>Rate query</option><option>Corporate account</option><option>Complaint</option></select>'
+   +'<label class="flbl">Message</label><textarea class="fta" placeholder="Describe your inquiry in detail..."></textarea>'
+   +'<button class="bsub">Submit Message</button></div>'
+   +'<div><div class="fst">Contact information</div>'
+   +'<div class="icard"><div class="icard-ic">'+I.map+'</div><div><div class="icard-t">Head Office</div><div class="icard-v">Cement House Building, 4th Floor<br>Opp. Assima Mall, Bldg No.21<br>Block 6, Al Shuhada Street, Sharq, Kuwait</div></div></div>'
+   +'<div class="icard"><div class="icard-ic">'+I.phone+'</div><div><div class="icard-t">Customer Care (24/7 for urgent issues)</div><div class="icard-v">+965-60778287<br>+965-22422699</div></div></div>'
+   +'<div class="icard"><div class="icard-ic">'+I.mail+'</div><div><div class="icard-t">Email</div><div class="icard-v">info@kiecokw.com</div></div></div>'
+   +'<div class="icard"><div class="icard-ic">'+I.clock+'</div><div><div class="icard-t">Working Hours</div><div class="icard-v">Saturday–Thursday: 8:00 AM – 8:00 PM<br>Friday: Closed (select branches open PM)</div></div></div>'
+   +'</div></div></div>'+foot()
+}
+
+/* ─── ABOUT PAGE ─── */
+function buildAbout(){
+  return nav(4)
+   +'<div class="ahero">'
+   +'<div><div class="stag">Our story</div><div class="sh">Built on your <em>trust</em></div>'
+   +'<div class="ss">From a single office in Sharq in 1979 to 11 branches across Kuwait — built on integrity, speed, and genuine care for the communities we serve.</div></div>'
+   +'<div class="ahero-img"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=80&auto=format" alt="Heritage"></div>'
+   +'</div>'
+   +'<div class="tlsec"><div class="stag">Heritage</div><div class="sh">A timeline of <em>milestones</em></div>'
+   +'<div class="tl">'
+   +'<div class="tlit"><div class="tldot"></div><div class="tly">1979</div><div class="tlt">Founded as Kuwait India International Exchange Co.</div><div class="tld">Established by State Bank of India as the first Indian bank-backed exchange house in Kuwait. First branch on Al Shuhada Street, Sharq.</div></div>'
+   +'<div class="tlit"><div class="tldot"></div><div class="tly">1985–2000</div><div class="tlt">Branch network expansion across Kuwait</div><div class="tld">Grew across all Kuwait governorates. Introduced corporate remittance services and the trade finance desk.</div></div>'
+   +'<div class="tlit"><div class="tldot"></div><div class="tly">2010</div><div class="tlt">Digital transformation begins</div><div class="tld">Launched online remittance portal at remit.kiecokw.com with real-time rates and SMS notifications.</div></div>'
+   +'<div class="tlit"><div class="tldot"></div><div class="tly">2018</div><div class="tlt">KIECO mobile app launch</div><div class="tld">Released iOS and Android apps with full remittance capability and biometric authentication.</div></div>'
+   +'<div class="tlit"><div class="tldot"></div><div class="tly">Today</div><div class="tlt">11 branches &mdash; 45+ years of trust</div><div class="tld">Continuously serving Kuwait\'s expatriate community with the best rates, the latest technology, and the deepest care.</div></div>'
+   +'</div></div>'
+   +'<div class="valsec">'
+   +'<div class="stag" style="color:#00A651">What we stand for</div>'
+   +'<div class="sh" style="color:#fff">Our <em>values</em></div>'
+   +'<div class="vgrid">'
+   +'<div class="vcard"><div class="vn">01</div><div class="vt">Integrity above all</div><div class="vd">Every rate published is real. Every fee disclosed. Complete transparency in every transaction — for 45 years without exception.</div></div>'
+   +'<div class="vcard"><div class="vn">02</div><div class="vt">Customer first, always</div><div class="vd">From KWD 10 to KWD 10,000 — every customer receives the same attention, care, and speed of service.</div></div>'
+   +'<div class="vcard"><div class="vn">03</div><div class="vt">Technology with heart</div><div class="vd">We invest in digital for our customers\' convenience — but technology never replaces the human connection at KIECO.</div></div>'
+   +'</div></div>'
+   +'<div class="imgstrip" style="border-top:1px solid #E8E8E4">'
+   +'<div class="imgstrip-copy">'
+   +'<div class="stag">Our community</div>'
+   +'<div class="sh" style="font-size:34px">Serving <em>500,000+</em><br>customers every year</div>'
+   +'<p class="ss" style="margin-top:10px">India, Pakistan, Bangladesh, Nepal, Philippines, Egypt, Sri Lanka — we serve Kuwait\'s diverse expatriate community with equal dedication and respect.</p>'
+   +'</div>'
+   +'<div class="imgstrip-img"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80&auto=format" alt="Community"></div>'
+   +'</div>'
+   +foot()
+}
+
+var B={0:buildHome,1:buildRates,2:buildBranch,3:buildContact,4:buildAbout};
+
+/* ─── MAP ─── */
+function initMap(id){
+  if(typeof L==='undefined'){setTimeout(function(){initMap(id);},300);return null;}
+  var el=document.getElementById(id);
+  if(!el)return null;
+  var m=L.map(el,{zoomControl:true,scrollWheelZoom:false}).setView([29.22,47.97],10);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(m);
+  var gi=L.divIcon({className:'',html:'<div style="width:14px;height:14px;border-radius:50%;background:#007A3D;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,122,61,.4)"></div>',iconSize:[14,14],iconAnchor:[7,7]});
+  BR.forEach(function(b){
+    L.marker([b.lat,b.lng],{icon:gi}).addTo(m)
+     .bindPopup('<div style="font-family:Inter,sans-serif;min-width:160px;padding:2px"><strong style="color:#007A3D;font-size:12px">'+b.n+'</strong><br><span style="font-size:10px;color:#555">'+b.a+'</span><br><span style="font-size:9px;color:#999;font-family:monospace">'+b.addr+'</span></div>',{maxWidth:220});
+  });
+  setTimeout(function(){m.invalidateSize();},300);
+  return m;
+}
+
+/* ─── NAVIGATION ─── */
+function goto(i){
+  curP=i;
+  if(lmap){try{lmap.remove();}catch(e){}lmap=null;}
+  var pageName=document.getElementById('pgName');
+  if(pageName)pageName.textContent=PAGES[i].name;
+  document.getElementById('screen').innerHTML=B[i]?B[i]():'';
+  window.scrollTo({top:0,behavior:'auto'});
+  rpl();rl();
+  if(i===0)setTimeout(function(){lmap=initMap('kwmap');},300);
+  if(i===2)setTimeout(function(){lmap=initMap('kwmap2');},300);
+}
+function rpl(){
+  var list=document.getElementById('pgList');
+  if(!list)return;
+  var h='';
+  for(var i=0;i<PAGES.length;i++){
+    var p=PAGES[i];
+    h+='<div class="pi'+(p.id===curP?' on':'')+'" onclick="goto('+p.id+')">'
+      +'<div class="pic">'+PIC[p.id]+'</div>'+p.name+'</div>';
+  }
+  list.innerHTML=h;
+}
+function rl(){
+  var list=document.getElementById('lyList');
+  if(!list)return;
+  var h='',ly=PAGES[curP].layers;
+  for(var i=0;i<ly.length;i++){
+    h+='<div class="lyit'+(i<2?' hi':'')+'">'
+      +'<div class="lyd"></div>'+ly[i]+'</div>';
+  }
+  list.innerHTML=h;
+}
+
+/* ─── TOOLBAR ─── */
+function setTb(el){document.querySelectorAll('.tbtn').forEach(function(b){b.classList.remove('on');});el.classList.add('on');}
+
+/* ─── ZOOM ─── */
+function az(){
+  var d=document.getElementById('dsc');
+  var p=Math.round(zm*100)+'%';
+  if(d){
+    d.style.transform='scale('+zm+')';
+    d.style.transformOrigin='top center';
+  }
+  var zv=document.getElementById('zv'),zpct=document.getElementById('zpct');
+  if(zv)zv.textContent=p;
+  if(zpct)zpct.textContent=p;
+  if(lmap)setTimeout(function(){lmap.invalidateSize();},220);
+}
+function zmIn(){zm=Math.min(1.1,parseFloat((zm+0.08).toFixed(2)));az();}
+function zmOut(){zm=Math.max(0.28,parseFloat((zm-0.08).toFixed(2)));az();}
+function zmFit(){zm=0.75;az();}
+
+/* swTab removed */
+
+/* ─── RATE CALC ─── */
+function cr(){
+  var a=parseFloat(document.getElementById('rwa').value)||0;
+  var s=document.getElementById('rws');if(!s)return;
+  var r=parseFloat(s.value);
+  document.getElementById('rwb').value=(a*r).toLocaleString('en-IN',{maximumFractionDigits:2});
+  var fmt=r<1?r.toFixed(3):r.toFixed(2);
+  var e1=document.getElementById('rwr'),e2=document.getElementById('rwrs');
+  if(e1)e1.textContent=fmt;if(e2)e2.textContent=fmt;
+}
+
+/* ─── FLOATING CHAT ─── */
+function toggleChat(){
+  var w=document.getElementById('chatWin');
+  if(!w)return;
+  w.classList.toggle('open');
+}
+
+/* ─── AI ENGINE ─── */
+var SYS="You are the official AI assistant for KIECO (Kuwait India Exchange Co.), Kuwait's trusted money exchange.\n\nFACTS:\n- Founded: 1979. Tagline: Built on your trust\n- Regulated by: Central Bank of Kuwait (CBK)\n- Affiliated with: State Bank of India (SBI)\n- Head office: Cement House Building, 4th Floor, Opp. Assima Mall, Block 6, Al Shuhada Street, Sharq, Kuwait\n- Phone: +965-60778287 and +965-22422699\n- Email: info@kiecokw.com\n- Online portal: remit.kiecokw.com\n- Hours: Saturday-Thursday 8AM-8PM; Friday closed\n\n11 BRANCHES: Safat, Fahaheel, Jleeb Al-Shuyoukh, Salmiya, Maliya, Jahra, Farwaniya, Mahboula, Khaitan, Souq Al Sabah (Fahaheel), Souk Al-Mubarakiya (Kuwait City)\n\nTODAY RATES (per 1 KWD): INR 275.40 +0.8%, PKR 340.00 +1.2%, BDT 322.00 +0.4%, NPR 330.00 +0.6%, PHP 291.00 +0.3%, EGP 155.00 +0.2%, LKR 940.00 +1.1%, USD 0.327 +0.1%\n\nFEES: No fees on online remittances above KWD 50.\n\nBe warm, concise, professional. Under 100 words unless complex.";
+var cwH=[];
+
+async function callAI(msgs){
+  var r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:700,system:SYS,messages:msgs})});
+  var d=await r.json();
+  return(d.content&&d.content[0])?d.content[0].text:'Connection issue. Please call +965-60778287.';
+}
+function am(id,txt,who,isCW){
+  var el=document.getElementById(id);if(!el)return null;
+  var d=document.createElement('div');
+  d.className=(isCW?'cw-m':'cm')+' '+who;
+  d.innerHTML=txt.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<b>$1</b>');
+  el.appendChild(d);el.scrollTop=el.scrollHeight;return d;
+}
+function at2(id,isCW){
+  var el=document.getElementById(id);if(!el)return null;
+  var d=document.createElement('div');
+  d.className=(isCW?'cw-m':'cm')+' typing';
+  d.innerHTML='<div class="dots"><span></span><span></span><span></span></div>';
+  el.appendChild(d);el.scrollTop=el.scrollHeight;return d;
+}
+async function doChat(txt,msgsId,hist,isCW){
+  am(msgsId,txt,'usr',isCW);hist.push({role:'user',content:txt});
+  var td=at2(msgsId,isCW);
+  try{
+    var rep=await callAI(hist.map(function(m){return{role:m.role,content:m.content};}));
+    if(td)td.remove();am(msgsId,rep,'bot',isCW);hist.push({role:'assistant',content:rep});
+  }catch(e){if(td)td.remove();am(msgsId,'Connection issue.\nCall: +965-60778287\nEmail: info@kiecokw.com','bot',isCW);}
+}
+
+/* Panel chat removed */
+
+/* Float chat */
+function sendCW(){var e=document.getElementById('cwInp'),t=e?e.value.trim():'';if(!t)return;e.value='';doChat(t,'cwMsgs',cwH,true);}
+function cwQ(t){var e=document.getElementById('cwInp');if(e)e.value=t;sendCW();}
+function cwKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendCW();}}
+
+/* ─── INIT ─── */
+document.addEventListener('DOMContentLoaded',function(){
+  var logo=document.getElementById('tbLogo');
+  if(logo)logo.src=LOGO;
+  goto(0);az();
+});
+</script>
+
+<!-- ══ FLOATING CHAT — fixed to viewport, outside all transforms ══ -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()" aria-label="Open KIECO Assistant">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  <div class="fab-ring"></div>
+</button>
+<div class="chat-window" id="chatWin">
+  <div class="cw-header">
+    <div class="cw-hd-left">
+      <div class="cw-avatar">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <div class="cw-online"></div>
+      </div>
+      <div>
+        <div class="cw-name">KIECO Assistant</div>
+        <div class="cw-status">Online &bull; Replies instantly</div>
+      </div>
     </div>
-
-    <!-- Header -->
-    <header id="navbar">
-        <div class="container navbar">
-            <a href="https://kiecokw.com/" class="navbar-brand">
-                <img src="https://kiecokw.com/assets/images/logo.png" alt="Kieco Logo">
-            </a>
-
-            <div class="hamburger" id="hamburger">
-                <i class="fas fa-bars"></i>
-            </div>
-
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="https://kiecokw.com/" class="nav-link">Home</a></li>
-                <li><a href="https://kiecokw.com/information/aboutus" class="nav-link">About Us</a></li>
-                <li><a href="https://kiecokw.com/information/whykieco" class="nav-link">Why KIECO</a></li>
-                <li><a href="https://kiecokw.com/branch" class="nav-link">Branch Locator</a></li>
-                <li><a href="https://kiecokw.com/faq" class="nav-link">FAQ's</a></li>
-                <li><a href="https://kiecokw.com/contactus" class="nav-link">Contact Us</a></li>
-                <li>
-                    <a href="https://remit.kiecokw.com/" class="btn btn-blue">REMIT NOW</a>
-                </li>
-            </ul>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container hero-content">
-            <div class="hero-text">
-                <h1>Transfer Money<br>within minutes</h1>
-                <span>Remit money from the comfort of home<br>Convenient & Secure online money transfer</span>
-            </div>
-
-            <div class="select-box calc-card">
-                <div class="calc-header">
-                    <h2>EXCHANGE RATE</h2>
-                </div>
-                
-                <form id="calc-form">
-                    <div class="form-group">
-                        <label for="country">Destination Country</label>
-                        <div class="input-wrapper">
-                            <select id="country" name="country" class="form-control select-styled">
-                                <option value="null">Select Country</option>
-                                <option value="Bangladesh">Bangladesh</option>
-                                <option value="Egypt">Egypt</option>
-                                <option value="India">India</option>
-                                <option value="Nepal">Nepal</option>
-                                <option value="Pakistan">Pakistan</option>
-                                <option value="Philippines">Philippines</option>
-                                <option value="Sri Lanka">Sri Lanka</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="in_money">You Send</label>
-                        <div class="input-wrapper">
-                            <input type="number" id="in_money" name="in_money" class="form-control" placeholder="100.00">
-                            <div class="currency-icon">
-                                <img src="https://kiecokw.com/assets/images/kwd-flag.png" alt="KWD"> KWD
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="out_money">You Receive</label>
-                        <div class="input-wrapper">
-                            <input type="text" id="out_money" name="out_money" class="form-control" placeholder="0.00" readonly>
-                            <div class="currency-icon">
-                                <span id="currency-code">---</span>
-                                <i class="fa fa-chevron-down" style="font-size: 0.8rem;"></i>
-                            </div>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="section-padding features" id="features">
-        <div class="bg-blob"></div>
-        <div class="container">
-            <div class="section-header reveal-on-scroll">
-                <h2>Why Choose Us</h2>
-                <p>We provide the best financial solutions tailored to your needs.</p>
-            </div>
-
-            <div class="features-grid">
-                <!-- Feature 1 -->
-                <div class="feature-card reveal-on-scroll delay-100 hover-lift">
-                    <div class="feature-icon">
-                        <img src="https://kiecokw.com/assets/images/icon-1.png" alt="SBI">
-                    </div>
-                    <h3>Banking experiences from SBI</h3>
-                    <p>The Company, built up by SBI (Bank) & Since Inception managed by ex-SBI officials.</p>
-                </div>
-                <!-- Feature 2 -->
-                <div class="feature-card reveal-on-scroll delay-200 hover-lift">
-                    <div class="feature-icon">
-                        <img src="https://kiecokw.com/assets/images/icon-2.png" alt="Corporate">
-                    </div>
-                    <h3>Corporate Remittances</h3>
-                    <p>Trade and Corporate remittances apart from personal remittances.</p>
-                </div>
-                <!-- Feature 3 -->
-                <div class="feature-card reveal-on-scroll delay-300 hover-lift">
-                    <div class="feature-icon">
-                        <img src="https://kiecokw.com/assets/images/icon-3.png" alt="Pre-eminent">
-                    </div>
-                    <h3>Pre-eminent</h3>
-                    <p>Is a pre-eminent, customer-focussed, money transfer/exchange Company.</p>
-                </div>
-                <!-- Feature 4 -->
-                <div class="feature-card reveal-on-scroll delay-100 hover-lift">
-                    <div class="feature-icon">
-                        <img src="https://kiecokw.com/assets/images/icon-4.png" alt="Reliability">
-                    </div>
-                    <h3>Reliability and Service</h3>
-                    <p>Has a reputation of a customer friendly, trustworthy, safe and sound institution.</p>
-                </div>
-                <!-- Feature 5 -->
-                <div class="feature-card reveal-on-scroll delay-200 hover-lift">
-                    <div class="feature-icon">
-                        <img src="https://kiecokw.com/assets/images/icon-5.png" alt="Instant Credit">
-                    </div>
-                    <h3>Instant credit</h3>
-                    <p>Instant credits with certain banks, besides worldwide bank and cash transfers.</p>
-                </div>
-                <!-- Feature 6 -->
-                <div class="feature-card reveal-on-scroll delay-300 hover-lift">
-                    <div class="feature-icon">
-                        <img src="https://kiecokw.com/assets/images/icon-6.png" alt="Rates">
-                    </div>
-                    <h3>Competitive Rates</h3>
-                    <p>For all the wide array of services, apart from other value added services.</p>
-                </div>
-            </div>
-
-            <div class="phone-showcase reveal-on-scroll">
-                <img src="https://kiecokw.com/assets/images/phone-1.png" alt="KIECO App">
-                <div style="margin-top: 30px;">
-                    <a target="_blank" href="https://play.google.com/store/apps/details?id=com.kuwaitindiaexchange&hl=en">
-                        <img src="https://kiecokw.com/assets/images/google-play.png" style="height: 50px; margin: 0 10px;" class="hover-lift">
-                    </a>
-                    <a target="_blank" href="https://apps.apple.com/us/app/kuwait-india-exchange/id1440370697">
-                        <img src="https://kiecokw.com/assets/images/iphone-download.png" style="height: 50px; margin: 0 10px;" class="hover-lift">
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="section-padding" id="how-it-works">
-        <div class="container">
-            <div class="section-header reveal-on-scroll">
-                <h2>Send Money Online in 3 Steps</h2>
-            </div>
-            
-            <div class="steps-grid">
-                <!-- Step 1 -->
-                <div class="step-card reveal-on-scroll delay-100">
-                    <div class="step-number">1</div>
-                    <img src="https://kiecokw.com/assets/images/square-icon-1.png" alt="Register" class="step-img">
-                    <h3>Register or Log In</h3>
-                    <p>Log in to your existing profile or create a new one.</p>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="step-card reveal-on-scroll delay-200">
-                    <div class="step-number">2</div>
-                    <img src="https://kiecokw.com/assets/images/square-icon-2.png" alt="Receiver" class="step-img">
-                    <h3>Select a Receiver</h3>
-                    <p>Tell us to whom you're sending money, how they want to receive it, and how much you want to send.</p>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="step-card reveal-on-scroll delay-300">
-                    <div class="step-number">3</div>
-                    <img src="https://kiecokw.com/assets/images/square-icon-3.png" alt="Payment" class="step-img">
-                    <h3>Choose payment</h3>
-                    <p>You can pay by card or directly from your bank account.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section-padding" id="about" style="background-color: var(--white);">
-        <div class="container">
-            <div class="section-header reveal-on-scroll">
-                <h2>About KIECO</h2>
-            </div>
-            <div class="about-text reveal-on-scroll">
-                <p>KIECO was established in 1979. The company (formerly called Kuwait India International Exchange Co.) is regulated by the Central Bank of Kuwait, offering a wide range of smart financial services including remittance services, currency exchange and payment solutions. Over the years, it has grown to the position of being a leading financial service provider in the State of Kuwait.</p>
-                <p>Technology is an ever-changing playing field; those wanting to remain at the helm of innovation have to adapt it. The consumer journey is charting a new course in the process and customers and companies alike are embracing emerging technologies. As the phase of trends in the Remittance Industry such as Online Transfers, Digitalization and Wallet Pay Services has become more pervasive, today the world is looking to organizations who can deliver with accuracy and real-time efficiency. Perhaps, KIECO is the first of its kind to absorb these challenges and to facilitate and meet the growing demands of a technology-enabled consumer base and businesses entities.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="section-padding testimonials" id="testimonials">
-        <div class="container">
-            <div class="section-header reveal-on-scroll">
-                <h2>Our Patrons Have to Say</h2>
-            </div>
-
-            <div class="testimonial-slider">
-                <!-- Slide 1 -->
-                <div class="testimonial-slide active" data-index="0">
-                    <div class="quote-box">
-                        <p>Kuwait India International Exchange Co. is really a company with fantastic track record of success in business in Kuwait. I personally know this company since 1981. Since that time this company has done great service to the Indian overseas community to meet their requirement to send money to their beloved ones in India. Actually your service to the expatriate community is really remarkable and it is increasing day by day even today.</p>
-                    </div>
-                    <div class="user-info">
-                        <img src="https://kiecokw.com/optimum/uploads/testimonials/1606906826testi-3.png" alt="User">
-                        <h4>MR. S. A. KATABJIWALA</h4>
-                        <span>BUSINESSMAN OVER 30 YEARS</span>
-                    </div>
-                </div>
-
-                <!-- Slide 2 -->
-                <div class="testimonial-slide" data-index="1">
-                    <div class="quote-box">
-                        <p>This organization (Kuwait India) has really embraced its customers in the true sense of the word and has provided a level of service which is quite unparallelled. Honestly, I have never seen such a level of service in any other organization including SBI. The customer service culture is so deep rooted that no customer would ever want to leave you.</p>
-                    </div>
-                    <div class="user-info">
-                        <img src="https://kiecokw.com/optimum/uploads/testimonials/1606906765testi-2.png" alt="User">
-                        <h4>MR. KANNA VEMPRALA</h4>
-                        <span>EX-VICE PRESIDENT, ALGHANIM INDUSTRIES</span>
-                    </div>
-                </div>
-
-                <!-- Slide 3 -->
-                <div class="testimonial-slide" data-index="2">
-                    <div class="quote-box">
-                        <p>Kuwait India stands out amongst the exchange companies. The attitude one comes across at the Company is that nothing is difficult.we will always solve customer's problems. The staff are customer- focussed, very helpful and the executives are a mine house of information, analyses and experience. I always use them as a sounding board.</p>
-                    </div>
-                    <div class="user-info">
-                        <img src="https://kiecokw.com/optimum/uploads/testimonials/1606906697testi-1.png" alt="User">
-                        <h4>MR.N.C.MOHANDOSS</h4>
-                        <span>Founder of Frontliners Association</span>
-                    </div>
-                </div>
-
-                <div class="slider-controls reveal-on-scroll">
-                    <button class="control-btn" onclick="moveSlide(-1)"><i class="fas fa-arrow-left"></i></button>
-                    <button class="control-btn" onclick="moveSlide(1)"><i class="fas fa-arrow-right"></i></button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Online Remittance CTA -->
-    <section class="section-padding cta-section">
-        <div class="container cta-content reveal-on-scroll">
-            <h2>Online Remittance</h2>
-            <p>Quick Reliable and Secure, try our latest 24/7 online transfer at the comfort of your home or accessible anywhere across the world from all Internet enabled devices. Introducing KIECO Online</p>
-            <a href="https://remit.kiecokw.com/" class="btn btn-blue">REMIT NOW</a>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <section class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <!-- Quick Links -->
-                <div class="footer-col">
-                    <h3>Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="https://kiecokw.com/">Home</a></li>
-                        <li><a href="https://kiecokw.com/testimonial">Testimonials</a></li>
-                        <li><a href="https://kiecokw.com/information/aboutus">About Us</a></li>
-                        <li><a href="https://kiecokw.com/partnerswithus">Partners with us</a></li>
-                        <li><a href="https://kiecokw.com/information/whykieco">Why KIECO</a></li>
-                        <li><a href="https://kiecokw.com/news">News</a></li>
-                        <li><a href="https://kiecokw.com/branch">Branch Locator</a></li>
-                        <li><a href="https://kiecokw.com/media">Media</a></li>
-                        <li><a target="_blank" href="https://remit.kiecokw.com/">Remit Now</a></li>
-                        <li><a href="https://kiecokw.com/career">Careers</a></li>
-                        <li><a href="https://kiecokw.com/faq">FAQ's</a></li>
-                        <li><a href="https://kiecokw.com/contactus">Contact Us</a></li>
-                    </ul>
-                </div>
-
-                <!-- Contact -->
-                <div class="footer-col">
-                    <h3>Contact</h3>
-                    <ul class="contact-list">
-                        <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Cement house building, 4th Floor, opp: Assima mall, Building no:21,Block 6, Al Shuhada Street, Sharq, Kuwait</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-phone"></i>
-                            <span>+ 965-60778287 / 22422699</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-envelope"></i>
-                            <a href="mailto:info@kiecokw.com">info@kiecokw.com</a>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Social & Apps -->
-                <div class="footer-col">
-                    <h3>Social Media</h3>
-                    <div class="social-icons">
-                        <a target="_blank" href="https://www.facebook.com/kuwindex"><i class="fab fa-facebook-f"></i></a>
-                        <a target="_blank" href="https://twitter.com/KIECO_KW"><i class="fab fa-twitter"></i></a>
-                        <a target="_blank" href="https://www.linkedin.com/company/kuwait-india-international-exchange-company/"><i class="fab fa-linkedin-in"></i></a>
-                        <a target="_blank" href="#"><i class="fab fa-youtube"></i></a>
-                        <a target="_blank" href="https://www.instagram.com/kieco_kw/?hl=en"><i class="fab fa-instagram"></i></a>
-                    </div>
-                    <div class="app-badges">
-                        <a target="_blank" href="https://play.google.com/store/apps/details?id=com.kuwaitindiaexchange&hl=en">
-                            <img class="app-store" src="https://kiecokw.com/assets/images/footer-app-store-1.png" alt="Google Play">
-                        </a> 
-                        <a target="_blank" href="https://apps.apple.com/us/app/kuwait-india-exchange/id1440370697">
-                            <img class="app-store" src="https://kiecokw.com/assets/images/footer-app-store-2.png" alt="App Store">
-                        </a> 
-                    </div>
-                </div>
-            </div>
-            
-            <div class="copyright">
-                <p>Copyright © 2021 Kuwait India Exchange Co.</p>
-            </div>
-        </div>
-    </section>
-
-    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></a>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            
-            /* =========================================
-               1. Intersection Observer (Scroll Animations)
-               ========================================= */
-            const observerOptions = {
-                threshold: 0.15, // Trigger when 15% of element is visible
-                rootMargin: "0px 0px -50px 0px"
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target); // Only animate once
-                    }
-                });
-            }, observerOptions);
-
-            document.querySelectorAll('.reveal-on-scroll').forEach(el => {
-                observer.observe(el);
-            });
-
-            /* =========================================
-               2. Mobile Menu Toggle
-               ========================================= */
-            const hamburger = document.getElementById('hamburger');
-            const navMenu = document.getElementById('nav-menu');
-            const header = document.getElementById('navbar');
-
-            hamburger.addEventListener('click', () => {
-                navMenu.classList.toggle('active');
-                // Animate hamburger icon to X if desired (simple toggle here)
-                hamburger.classList.toggle('fa-bars');
-                hamburger.classList.toggle('fa-times');
-            });
-
-            // Close menu when clicking a link
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.addEventListener('click', () => {
-                    navMenu.classList.remove('active');
-                    hamburger.classList.add('fa-bars');
-                    hamburger.classList.remove('fa-times');
-                });
-            });
-
-            /* =========================================
-               3. Sticky Header Logic
-               ========================================= */
-            let lastScroll = 0;
-            window.addEventListener('scroll', () => {
-                const currentScroll = window.pageYOffset;
-                if (currentScroll > 50) {
-                    header.classList.add('nav-hidden');
-                } else {
-                    header.classList.remove('nav-hidden');
-                }
-                lastScroll = currentScroll;
-            });
-
-            /* =========================================
-               4. Calculator Logic with Number Counter Animation
-               ========================================= */
-            const countrySelect = document.getElementById('country');
-            const inMoney = document.getElementById('in_money');
-            const outMoney = document.getElementById('out_money');
-            const currencyCodeDisplay = document.getElementById('currency-code');
-
-            const mockRates = {
-                'Bangladesh': { rate: 310, code: 'BDT' },
-                'Egypt': { rate: 48, code: 'EGP' },
-                'India': { rate: 270, code: 'INR' },
-                'Nepal': { rate: 390, code: 'NPR' },
-                'Pakistan': { rate: 850, code: 'PKR' },
-                'Philippines': { rate: 170, code: 'PHP' },
-                'Sri Lanka': { rate: 85, code: 'LKR' }
-            };
-
-            // Function to animate numbers
-            function animateValue(obj, start, end, duration) {
-                let startTimestamp = null;
-                const step = (timestamp) => {
-                    if (!startTimestamp) startTimestamp = timestamp;
-                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                    // Ease out function for numbers
-                    const easeOutQuad = 1 - (1 - progress) * (1 - progress);
-                    obj.innerHTML = (progress * (end - start) + start).toFixed(2);
-                    if (progress < 1) {
-                        window.requestAnimationFrame(step);
-                    }
-                };
-                window.requestAnimationFrame(step);
-            }
-
-            function calculateExchange() {
-                const country = countrySelect.value;
-                const amount = parseFloat(inMoney.value);
-
-                if (country === 'null' || isNaN(amount)) {
-                    outMoney.value = '';
-                    currencyCodeDisplay.textContent = '---';
-                    return;
-                }
-
-                if (mockRates[country]) {
-                    const result = (amount * mockRates[country].rate);
-                    const currentDisplay = parseFloat(outMoney.value) || 0;
-                    
-                    currencyCodeDisplay.textContent = mockRates[country].code;
-                    
-                    // Trigger animation
-                    animateValue(outMoney, currentDisplay, result, 800);
-                }
-            }
-
-            countrySelect.addEventListener('change', calculateExchange);
-            inMoney.addEventListener('input', calculateExchange);
-
-            /* =========================================
-               5. Testimonial Slider
-               ========================================= */
-            let currentSlide = 0;
-            const slides = document.querySelectorAll('.testimonial-slide');
-            
-            window.moveSlide = function(direction) {
-                slides[currentSlide].classList.remove('active');
-                currentSlide = (currentSlide + direction + slides.length) % slides.length;
-                slides[currentSlide].classList.add('active');
-            };
-
-            // Auto play slider
-            setInterval(() => {
-                moveSlide(1);
-            }, 6000);
-
-            /* =========================================
-               6. Back to Top
-               ========================================= */
-            const backToTop = document.getElementById('backToTop');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 300) {
-                    backToTop.classList.add('visible');
-                } else {
-                    backToTop.classList.remove('visible');
-                }
-            });
-
-            backToTop.addEventListener('click', (e) => {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-
-        });
-    </script>
+    <button class="cw-close" onclick="toggleChat()" aria-label="Close chat">&#10005;</button>
+  </div>
+  <div class="cw-msgs" id="cwMsgs">
+    <div class="cw-m bot">Hi! I'm the <b>KIECO Assistant</b>. Ask me about today's live rates, nearest branches, how to send money online, or how to reach our customer care team.</div>
+  </div>
+  <div class="cw-chips">
+    <div class="cw-chip" onclick="cwQ('Today INR rate?')">INR rate</div>
+    <div class="cw-chip" onclick="cwQ('Find nearest branch')">Find branch</div>
+    <div class="cw-chip" onclick="cwQ('Customer care number')">Care number</div>
+    <div class="cw-chip" onclick="cwQ('How to send money online?')">Send online</div>
+    <div class="cw-chip" onclick="cwQ('Any transfer fees?')">Fees</div>
+  </div>
+  <div class="cw-input-row">
+    <textarea class="cw-input" id="cwInp" placeholder="Ask about rates, branches, services..." onkeydown="cwKey(event)" rows="1"></textarea>
+    <button class="cw-send" onclick="sendCW()">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="white"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+    </button>
+  </div>
+</div>
 </body>
 </html>
